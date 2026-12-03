@@ -7,10 +7,14 @@ type Props = {
   onChange: (file: File | null) => void;
 };
 
+const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
+const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
+
 export default function ImagePicker({ onChange }: Props) {
   const inputRef = useRef<HTMLInputElement>(null);
   const objectUrlRef = useRef<string | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     return () => {
@@ -23,6 +27,18 @@ export default function ImagePicker({ onChange }: Props) {
   function selectImage(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0] ?? null;
 
+    if (file && !ALLOWED_IMAGE_TYPES.includes(file.type)) {
+      clearImage();
+      setError("JPEG・PNG・WebP形式の画像を選択してください。");
+      return;
+    }
+
+    if (file && file.size > MAX_IMAGE_BYTES) {
+      clearImage();
+      setError("画像は1枚10MB以内にしてください。");
+      return;
+    }
+
     if (objectUrlRef.current) {
       URL.revokeObjectURL(objectUrlRef.current);
     }
@@ -30,6 +46,7 @@ export default function ImagePicker({ onChange }: Props) {
     const nextUrl = file ? URL.createObjectURL(file) : null;
     objectUrlRef.current = nextUrl;
     setPreviewUrl(nextUrl);
+    setError(null);
     onChange(file);
   }
 
@@ -40,6 +57,7 @@ export default function ImagePicker({ onChange }: Props) {
 
     objectUrlRef.current = null;
     setPreviewUrl(null);
+    setError(null);
     onChange(null);
 
     if (inputRef.current) {
@@ -57,8 +75,9 @@ export default function ImagePicker({ onChange }: Props) {
         className="w-full rounded border px-3 py-2"
       />
       <p className="mt-2 text-xs leading-5 text-stone-500">
-        JPEG / PNG / WebP、最大5MB。画像の説明を入れると、投稿後に画像の下へ小さく表示されます。
+        JPEG / PNG / WebP、最大10MB。画像の説明を入れると、投稿後に画像の下へ小さく表示されます。
       </p>
+      {error ? <p className="mt-2 text-sm text-red-700">{error}</p> : null}
       {previewUrl ? (
         <div className="mt-3 rounded-lg border border-stone-300 bg-stone-50 p-3">
           <Image

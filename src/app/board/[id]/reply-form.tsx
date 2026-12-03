@@ -65,7 +65,7 @@ export default function ReplyForm({ threadId }: Props) {
       </label>
 
       <div>
-        <span className="mb-1 block text-sm">画像（任意・最大5MB）</span>
+        <span className="mb-1 block text-sm">画像（任意・最大10MB）</span>
         <ImagePicker key={imagePickerKey} onChange={onImageChange} />
         {image ? (
           <label className="mt-3 block">

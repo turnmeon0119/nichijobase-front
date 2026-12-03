@@ -97,7 +97,7 @@ function BoardNewForm() {
         </label>
 
         <div>
-          <span className="mb-1 block text-sm">画像（任意・最大5MB）</span>
+          <span className="mb-1 block text-sm">画像（任意・最大10MB）</span>
           <ImagePicker onChange={onImageChange} />
           {image ? (
             <label className="mt-3 block">
