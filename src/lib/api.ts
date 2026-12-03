@@ -1,6 +1,16 @@
 const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL ?? process.env.API_BASE_URL ?? "http://localhost:8000";
 
+const CONTENT_REVALIDATE_SECONDS = 300;
+const COMMUNITY_REVALIDATE_SECONDS = 15;
+
+type ApiRequestInit = RequestInit & {
+  next?: {
+    revalidate?: number | false;
+    tags?: string[];
+  };
+};
+
 export type ArticleListItem = {
   id: number;
   title: string;
@@ -138,10 +148,11 @@ type PaginatedApiResponse<T> = ApiResponse<T[]> & {
   meta: PaginationMeta;
 };
 
-async function fetchApi<T>(path: string, init?: RequestInit): Promise<T> {
+async function fetchApi<T>(path: string, init?: ApiRequestInit): Promise<T> {
   const isFormData = init?.body instanceof FormData;
+  const usesNextCache = init?.next?.revalidate !== undefined;
   const response = await fetch(`${API_BASE_URL}${path}`, {
-    cache: "no-store",
+    ...(usesNextCache ? {} : { cache: "no-store" as const }),
     ...init,
     headers: {
       ...(isFormData ? {} : { "Content-Type": "application/json" }),
@@ -170,7 +181,9 @@ async function fetchApi<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export async function getArticles(): Promise<ArticleListItem[]> {
-  const json = await fetchApi<ApiResponse<ArticleListItem[]>>("/api/articles");
+  const json = await fetchApi<ApiResponse<ArticleListItem[]>>("/api/articles", {
+    next: { revalidate: CONTENT_REVALIDATE_SECONDS },
+  });
   return json.data;
 }
 
@@ -185,7 +198,9 @@ export async function getArticlesPage(
   });
   if (keyword) params.set("q", keyword);
 
-  const json = await fetchApi<PaginatedApiResponse<ArticleListItem>>(`/api/articles?${params.toString()}`);
+  const json = await fetchApi<PaginatedApiResponse<ArticleListItem>>(`/api/articles?${params.toString()}`, {
+    next: { revalidate: CONTENT_REVALIDATE_SECONDS },
+  });
   return { data: json.data, meta: json.meta };
 }
 
@@ -226,7 +241,9 @@ export async function reactToArticle(
 }
 
 export async function getNewsItems(): Promise<NewsItem[]> {
-  const json = await fetchApi<ApiResponse<NewsItem[]>>("/api/news");
+  const json = await fetchApi<ApiResponse<NewsItem[]>>("/api/news", {
+    next: { revalidate: CONTENT_REVALIDATE_SECONDS },
+  });
   return json.data;
 }
 
@@ -241,7 +258,9 @@ export async function getNewsItemsPage(
   });
   if (keyword) params.set("q", keyword);
 
-  const json = await fetchApi<PaginatedApiResponse<NewsItem>>(`/api/news?${params.toString()}`);
+  const json = await fetchApi<PaginatedApiResponse<NewsItem>>(`/api/news?${params.toString()}`, {
+    next: { revalidate: CONTENT_REVALIDATE_SECONDS },
+  });
   return { data: json.data, meta: json.meta };
 }
 
@@ -259,6 +278,7 @@ export async function getBoardThreads(
 
   const json = await fetchApi<ApiResponse<BoardThreadListItem[]>>(
     `/api/threads?${params.toString()}`,
+    { next: { revalidate: COMMUNITY_REVALIDATE_SECONDS } },
   );
   return json.data;
 }
@@ -278,6 +298,7 @@ export async function getBoardThreadsPage(
 
   const json = await fetchApi<PaginatedApiResponse<BoardThreadListItem>>(
     `/api/threads?${params.toString()}`,
+    { next: { revalidate: COMMUNITY_REVALIDATE_SECONDS } },
   );
   return { data: json.data, meta: json.meta };
 }
