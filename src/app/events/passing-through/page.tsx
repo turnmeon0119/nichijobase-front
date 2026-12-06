@@ -5,13 +5,13 @@ import { createMetadata } from "@/lib/metadata";
 const eventPath = "/events/passing-through";
 
 const firstFloorArtists = [
-  { zone: "①", name: "順平", kind: "ムービー" },
-  { zone: "②", name: "ザンラッキーズ", kind: "ライブペイント" },
-  { zone: "③", name: "清水海星", kind: "ライブ" },
-  { zone: "③", name: "Jachella", kind: "ライブ" },
-  { zone: "③", name: "下町boys", kind: "ライブ" },
-  { zone: "④", name: "epices", kind: "アパレル" },
-  { zone: "⑤", name: 'カフェ"ポエム"', kind: "ドリンク" },
+  { zone: "①", name: "順平", kind: "ムービー", href: null },
+  { zone: "②", name: "ザンラッキーズ", kind: "ライブペイント", href: null },
+  { zone: "③", name: "清水海星", kind: "ライブ", href: null },
+  { zone: "③", name: "Jachella", kind: "ライブ", href: null },
+  { zone: "③", name: "下町boys", kind: "ライブ", href: null },
+  { zone: "④", name: "epices", kind: "アパレル", href: `${eventPath}/artists/epices` },
+  { zone: "⑤", name: 'カフェ"ポエム"', kind: "ドリンク", href: null },
 ] as const;
 
 const secondFloorArtists = [
@@ -149,16 +149,28 @@ export default function PassingThroughEventPage() {
               <p className="mt-3 text-sm font-bold">LIVE SPACE</p>
             </div>
             <div className="grid gap-px bg-black sm:grid-cols-2 lg:grid-cols-3">
-              {firstFloorArtists.map((artist) => (
-                <article key={`${artist.zone}-${artist.name}`} className="min-h-44 bg-white p-6">
-                  <div className="flex items-center justify-between gap-4">
-                    <span className="text-3xl font-black text-[#00aeea]">{artist.zone}</span>
-                    <span className="rounded-full border border-black px-3 py-1 text-xs font-bold">{artist.kind}</span>
-                  </div>
-                  <h3 className="mt-8 text-2xl font-black">{artist.name}</h3>
-                  <p className="mt-3 text-sm text-black/45">プロフィール・作品ページ準備中</p>
-                </article>
-              ))}
+              {firstFloorArtists.map((artist) => {
+                const card = (
+                  <article className="min-h-44 bg-white p-6 transition group-hover:bg-[#edfff9]">
+                    <div className="flex items-center justify-between gap-4">
+                      <span className="text-3xl font-black text-[#00aeea]">{artist.zone}</span>
+                      <span className="rounded-full border border-black px-3 py-1 text-xs font-bold">{artist.kind}</span>
+                    </div>
+                    <h3 className="mt-8 text-2xl font-black">{artist.name}</h3>
+                    <p className="mt-3 text-sm text-black/45">
+                      {artist.href ? "プロフィールを見る →" : "プロフィール・作品ページ準備中"}
+                    </p>
+                  </article>
+                );
+
+                return artist.href ? (
+                  <Link key={`${artist.zone}-${artist.name}`} href={artist.href} className="group block">
+                    {card}
+                  </Link>
+                ) : (
+                  <div key={`${artist.zone}-${artist.name}`}>{card}</div>
+                );
+              })}
             </div>
           </div>
 
