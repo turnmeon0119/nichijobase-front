@@ -70,7 +70,7 @@ export default function ImagePicker({ onChange }: Props) {
       <input
         ref={inputRef}
         type="file"
-        accept="image/jpeg,image/png,image/webp"
+        accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif"
         onChange={selectImage}
         className="w-full rounded border px-3 py-2"
       />
