@@ -5,9 +5,9 @@ const eventPath = "/events/passing-through";
 const artistPath = `${eventPath}/artists/air`;
 
 export const metadata = createMetadata({
-  title: "Air｜通過するもの 変容するもの",
+  title: "Air｜Toothbrush Dinosaur — Unearthing a Fabrication｜通過するもの 変容するもの",
   description:
-    "「出土と5W1H」をキーワードに、終わりを迎えた建築から出土するものを手がかりとして時間のチャプターを額装するAirの展示。",
+    "「出土と5W1H」をキーワードに、終わりを迎えた建築から出土するものを手がかりとして時間のチャプターを額装するAirの作品「Toothbrush Dinosaur — Unearthing a Fabrication（捏造の出土）」。",
   path: artistPath,
   image: "/images/events/passing-through-hero.jpg",
 });
@@ -36,9 +36,13 @@ export default function AirArtistPage() {
               <p className="mt-2 text-3xl font-black">Air</p>
             </div>
           </div>
-          <h1 className="mt-4 text-[clamp(3.5rem,11vw,8.5rem)] font-black leading-[0.9] tracking-[-0.08em]">
-            <span className="block font-mono text-[0.16em] uppercase tracking-[0.24em] text-black/45">Works</span>
-            <span className="mt-4 block">作品タイトル</span>
+          <h1 className="mt-4 font-black leading-[0.9] tracking-[-0.07em]">
+            <span className="block font-mono text-xs uppercase tracking-[0.24em] text-black/45">Works</span>
+            <span className="mt-5 block text-[clamp(3rem,8vw,7rem)]">Toothbrush Dinosaur</span>
+            <span className="mt-5 block text-[clamp(2.25rem,5vw,4.75rem)] leading-[0.95]">
+              Unearthing a Fabrication
+            </span>
+            <span className="mt-4 block text-xl tracking-[-0.03em] sm:text-3xl">（捏造の出土）</span>
           </h1>
         </div>
       </section>
