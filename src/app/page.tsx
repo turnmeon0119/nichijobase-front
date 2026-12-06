@@ -148,16 +148,17 @@ export default async function Home() {
               <br />
               もの
             </h2>
+            <p className="relative mt-4 text-xl font-black">変容するもの</p>
             <p className="relative mt-8 font-bold">DEC. 19 — 20</p>
             <p className="relative mt-3 font-bold group-hover:text-[#ff2de2]">展示会ページへ →</p>
           </div>
           <div className="relative min-h-72 overflow-hidden bg-[#006be6]">
             <Image
-              src="/images/events/passing-through-poster.png"
-              alt="展示会『通過するもの、変わるもの』のポスター"
+              src="/images/events/passing-through-hero.jpg"
+              alt="展示会『通過するもの 変容するもの』のメインビジュアル"
               fill
               sizes="(min-width: 1024px) 64vw, 100vw"
-              className="object-cover object-[center_68%] transition duration-500 group-hover:scale-[1.02]"
+              className="object-cover transition duration-500 group-hover:scale-[1.02]"
             />
           </div>
         </Link>

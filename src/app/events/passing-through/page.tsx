@@ -11,7 +11,7 @@ const firstFloorArtists = [
   { zone: "③", name: "Jachella", kind: "ライブ", href: null },
   { zone: "③", name: "下町boys", kind: "ライブ", href: null },
   { zone: "④", name: "epices", kind: "アパレル", href: `${eventPath}/artists/epices` },
-  { zone: "⑤", name: 'カフェ"ポエム"', kind: "ドリンク", href: null },
+  { zone: "⑤", name: "カフェ“ポエム”", kind: "ドリンク", href: `${eventPath}/artists/cafe-poem` },
 ] as const;
 
 const secondFloorArtists = [
@@ -23,8 +23,8 @@ const secondFloorArtists = [
 ] as const;
 
 export const metadata = createMetadata({
-  title: "通過するもの、変わるもの",
-  description: "12月19日・20日に開催する展示会「通過するもの、変わるもの」の案内、参加アーティストと作品の記録。",
+  title: "通過するもの 変容するもの",
+  description: "12月19日・20日に開催する展示会「通過するもの 変容するもの」の案内、参加アーティストと作品の記録。",
   path: eventPath,
   image: "/images/events/passing-through-hero.jpg",
 });
@@ -33,13 +33,6 @@ export default function PassingThroughEventPage() {
   return (
     <main className="overflow-hidden bg-white text-black">
       <section className="relative border-b border-black px-5 py-8 sm:px-8 lg:py-14">
-        <div className="pointer-events-none absolute -right-8 top-20 select-none text-[7rem] font-black leading-none text-[#00efd1] opacity-60 mix-blend-multiply sm:text-[12rem]">
-          変
-        </div>
-        <div className="pointer-events-none absolute right-10 top-32 select-none text-[7rem] font-black leading-none text-[#ff2de2] opacity-45 mix-blend-multiply sm:right-28 sm:text-[12rem]">
-          変
-        </div>
-
         <div className="relative mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:items-start">
           <div className="lg:sticky lg:top-28">
             <p className="font-mono text-xs uppercase tracking-[0.28em] sm:text-sm">
@@ -51,7 +44,7 @@ export default function PassingThroughEventPage() {
               もの
             </h1>
             <p className="mt-7 max-w-lg text-2xl font-medium leading-snug sm:text-4xl">
-              そして、変わるもの。
+              変容するもの。
             </p>
 
             <div className="mt-10 grid border-y border-black sm:grid-cols-2">
@@ -94,10 +87,10 @@ export default function PassingThroughEventPage() {
             </nav>
           </div>
 
-          <figure className="relative mx-auto w-full max-w-[48rem] border border-black bg-white p-2 shadow-[18px_18px_0_#00efd1,-10px_-10px_0_#ff2de2] sm:p-4">
+          <figure className="relative mx-auto w-full max-w-[48rem] border border-black bg-white p-2 sm:p-4">
             <Image
               src="/images/events/passing-through-hero.jpg"
-              alt="展示会『通過するもの、変わるもの』のメインビジュアル"
+              alt="展示会『通過するもの 変容するもの』のメインビジュアル"
               width={1600}
               height={1595}
               priority

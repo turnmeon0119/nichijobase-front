@@ -6,7 +6,7 @@ const eventPath = "/events/passing-through";
 const artistPath = `${eventPath}/artists/epices`;
 
 export const metadata = createMetadata({
-  title: "epices｜通過するもの、変わるもの",
+  title: "epices｜通過するもの 変容するもの",
   description:
     "東南アジアの山岳地帯に暮らす少数民族や世界の美しい手仕事に魅了され、土地や人の営みが感じられるものをセレクトするepicesのプロフィール。",
   path: artistPath,
