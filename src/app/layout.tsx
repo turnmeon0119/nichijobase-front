@@ -1,6 +1,7 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
 import NavLinks from "./nav-links";
+import SecretLogo from "./secret-logo";
 import SocialLinks from "./social-links";
 import "./globals.css";
 import { createMetadata } from "@/lib/metadata";
@@ -27,10 +28,7 @@ export default function RootLayout({
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <header className="sticky top-0 z-20 border-b border-[var(--line)] bg-[rgba(246,243,237,0.94)] backdrop-blur-xl">
           <nav className="mx-auto grid max-w-6xl grid-cols-[1fr_auto] items-center gap-x-4 gap-y-3 px-4 py-3 lg:grid-cols-[auto_1fr_auto] sm:px-8 sm:py-4">
-            <Link href="/" className="flex shrink-0 items-center gap-3 hover:opacity-70">
-              <span className="grid size-8 place-items-center rounded-full bg-[var(--foreground)] text-xs font-bold text-white">日</span>
-              <span className="display-font text-xl md:text-2xl">日常BASE</span>
-            </Link>
+            <SecretLogo />
             <div className="order-last col-span-2 min-w-0 lg:order-none lg:col-span-1">
               <NavLinks />
             </div>

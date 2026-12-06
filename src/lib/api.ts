@@ -146,6 +146,22 @@ export type OgiriPromptDetail = OgiriPromptListItem & {
   answers: OgiriAnswer[];
 };
 
+export type MeetingNoteListItem = {
+  id: number;
+  title: string;
+  slug: string;
+  meeting_date: string;
+  participants: string | null;
+  stage: "planning" | "recording" | "published";
+  podcast_url: string | null;
+  published_at: string;
+};
+
+export type MeetingNoteDetail = MeetingNoteListItem & {
+  summary: string;
+  decisions: string | null;
+};
+
 
 type ApiResponse<T> = {
   data: T;
@@ -220,6 +236,18 @@ export async function getArticlesPage(
 
 export async function getArticleBySlug(slug: string): Promise<ArticleDetail> {
   const json = await fetchApi<ApiResponse<ArticleDetail>>(`/api/articles/${slug}`);
+  return json.data;
+}
+
+export async function getMeetingNotes(): Promise<MeetingNoteListItem[]> {
+  const json = await fetchApi<ApiResponse<MeetingNoteListItem[]>>("/api/meeting-notes", {
+    next: { revalidate: CONTENT_REVALIDATE_SECONDS },
+  });
+  return json.data;
+}
+
+export async function getMeetingNoteBySlug(slug: string): Promise<MeetingNoteDetail> {
+  const json = await fetchApi<ApiResponse<MeetingNoteDetail>>(`/api/meeting-notes/${slug}`);
   return json.data;
 }
 

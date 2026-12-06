@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { getArticles, getBoardThreads, getNewsItems } from "@/lib/api";
 import { programs } from "@/lib/site-content";
+import SecretStairEntrance from "./secret-stair-entrance";
 
 export default async function Home() {
   const [articles, threads, newsItems] = await Promise.all([
@@ -39,6 +40,7 @@ export default async function Home() {
                 日常BASEは、Podcastの余白をしまっておく小さな秘密基地です。
                 話しきれなかったこと、気になったこと、あとで読み返したいことを集めています。
               </p>
+              <SecretStairEntrance />
             </div>
           </div>
 
