@@ -12,11 +12,6 @@ export const metadata = createMetadata({
   path: "/articles",
 });
 
-const typeLabel = {
-  episode: "Episode",
-  editorial: "Editorial",
-} as const;
-
 type Props = {
   searchParams: Promise<{ page?: string; q?: string }>;
 };
@@ -119,11 +114,6 @@ export default async function ArticlesPage({ searchParams }: Props) {
                       <span className="font-mono text-sm text-stone-500">
                         {String(displayIndex).padStart(2, "0")}
                       </span>
-                      {article.type ? (
-                        <span className="rounded-full border border-[var(--line)] bg-white/70 px-3 py-1 uppercase tracking-[0.14em]">
-                          {typeLabel[article.type]}
-                        </span>
-                      ) : null}
                       {isRecent(article.latest_comment_at) ? (
                         <span className="rounded-full bg-[var(--accent)] px-3 py-1 font-semibold text-white">NEW</span>
                       ) : null}

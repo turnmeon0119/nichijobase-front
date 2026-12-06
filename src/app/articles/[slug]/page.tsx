@@ -32,11 +32,6 @@ export async function generateMetadata({ params }: Props) {
   });
 }
 
-const typeLabel = {
-  episode: "Episode",
-  editorial: "Editorial",
-} as const;
-
 function renderArticleBlock(block: ArticleBlock) {
   if (block.type === "image" && block.image_url) {
     return (
@@ -110,11 +105,6 @@ export default async function ArticleDetailPage({ params }: Props) {
         <div className="p-5 sm:p-8 lg:p-10">
           <header className="border-b border-[var(--line)] pb-7">
             <div className="mb-5 flex flex-wrap items-center gap-2 text-xs text-[var(--muted)]">
-              {article.type ? (
-                <span className="rounded-full border border-[var(--line)] bg-white/70 px-3 py-1 uppercase tracking-[0.14em]">
-                  {typeLabel[article.type]}
-                </span>
-              ) : null}
               <time dateTime={article.published_at}>
                 {new Date(article.published_at).toLocaleDateString("ja-JP")}
               </time>
