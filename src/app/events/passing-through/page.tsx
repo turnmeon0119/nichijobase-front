@@ -7,9 +7,9 @@ const eventPath = "/events/passing-through";
 const firstFloorArtists = [
   { zone: "1", name: "順平", kind: "ムービー", href: null },
   { zone: "2", name: "ザンラッキーズ", kind: "ライブペイント", href: null },
-  { zone: "3-1", name: "清水海星", kind: "ライブ", href: null },
-  { zone: "3-2", name: "jachella", kind: "ライブ", href: null },
-  { zone: "3-3", name: "下町boys", kind: "ライブ", href: null },
+  { zone: "3-1", name: "清水海星", kind: "ライブサウンド", href: null },
+  { zone: "3-2", name: "jachella", kind: "ライブサウンド", href: null },
+  { zone: "3-3", name: "下町boys", kind: "ライブサウンド", href: null },
   { zone: "4", name: "epices", kind: "アパレル", href: `${eventPath}/artists/epices` },
   { zone: "5", name: "カフェ“ポエム”", kind: "ドリンク", href: `${eventPath}/artists/cafe-poem` },
 ] as const;
@@ -34,6 +34,31 @@ const zoneColors: Record<string, string> = {
   "5": "#7c3597",
   E: "#7c3597",
 };
+
+const kindEnglish: Record<string, string> = {
+  ムービー: "Movie",
+  ライブペイント: "Live painting",
+  ライブサウンド: "Live sound",
+  アパレル: "Apparel",
+  ドリンク: "Drink",
+  展示: "Exhibition",
+  配置調整中: "Placement TBD",
+};
+
+function KindLabel({ kind, inverted = false }: { kind: string; inverted?: boolean }) {
+  return (
+    <span
+      className={`rounded-full px-3 py-1 text-center text-xs font-bold leading-tight ${
+        inverted ? "bg-black text-white" : "border border-black"
+      }`}
+    >
+      <span className="block">{kind}</span>
+      <span className={`mt-0.5 block font-mono text-[8px] uppercase tracking-[0.08em] ${inverted ? "text-white/65" : "text-black/45"}`}>
+        {kindEnglish[kind]}
+      </span>
+    </span>
+  );
+}
 
 function ZoneLabel({ zone, className }: { zone: string; className: string }) {
   const parts = zone.split(" / ");
@@ -127,7 +152,7 @@ export default function PassingThroughEventPage() {
                 <p className="text-4xl font-black tracking-[-0.08em] text-[#00b7ff] sm:text-6xl">1F</p>
                 <h3 className="mt-1 text-sm font-bold sm:text-xl">ライブスペース</h3>
                 <p className="mt-2 hidden text-xs leading-5 text-black/55 md:block">
-                  ライブペイント・ライブ・アパレル・ドリンク
+                  ライブペイント・ライブサウンド・アパレル・ドリンク
                 </p>
               </div>
               <a href="/images/events/passing-through-1f-layout.jpg" target="_blank" rel="noreferrer">
@@ -195,7 +220,7 @@ export default function PassingThroughEventPage() {
                   <article className="min-h-40 bg-white p-6 transition group-hover:bg-[#edfff9]">
                     <div className="flex items-center justify-between gap-4">
                       <ZoneLabel zone={artist.zone} className="text-3xl font-black" />
-                      <span className="rounded-full border border-black px-3 py-1 text-xs font-bold">{artist.kind}</span>
+                      <KindLabel kind={artist.kind} />
                     </div>
                     <p className="mt-7 font-mono text-[10px] tracking-[0.14em] text-black/45">参加者：</p>
                     <h3 className="mt-1 text-2xl font-black">{artist.name}</h3>
@@ -230,13 +255,7 @@ export default function PassingThroughEventPage() {
                   <article className="min-h-40 bg-white p-6 transition group-hover:bg-[#fff0fb]">
                   <div className="flex items-center justify-between gap-4">
                     <ZoneLabel zone={artist.zone} className="font-mono text-xl font-black" />
-                    <span
-                      className={`rounded-full px-3 py-1 text-xs font-bold ${
-                        artist.fixed ? "border border-black" : "bg-black text-white"
-                      }`}
-                    >
-                      {artist.kind}
-                    </span>
+                    <KindLabel kind={artist.kind} inverted={!artist.fixed} />
                   </div>
                   <p className="mt-7 font-mono text-[10px] tracking-[0.14em] text-black/45">参加者：</p>
                   <h3 className="mt-1 text-2xl font-black">{artist.name}</h3>
