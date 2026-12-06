@@ -137,6 +137,12 @@ export default async function ArticlesPage({ searchParams }: Props) {
                       {highlightKeyword(article.title, keyword)}
                     </h2>
 
+                    {article.creator_credit ? (
+                      <p className="mt-2 text-sm font-medium text-[var(--muted)]">
+                        投稿・制作：{article.creator_credit}
+                      </p>
+                    ) : null}
+
                     {excerptPreview ? (
                       <p className="mt-3 text-sm leading-7 text-[var(--muted)] sm:text-base">
                         {highlightKeyword(excerptPreview, keyword)}

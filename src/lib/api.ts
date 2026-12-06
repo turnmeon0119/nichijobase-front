@@ -14,6 +14,7 @@ type ApiRequestInit = RequestInit & {
 export type ArticleListItem = {
   id: number;
   title: string;
+  creator_credit: string | null;
   slug: string;
   excerpt: string | null;
   image_url: string | null;
