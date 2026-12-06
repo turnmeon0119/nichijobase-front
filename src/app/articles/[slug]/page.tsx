@@ -126,7 +126,7 @@ export default async function ArticleDetailPage({ params }: Props) {
             </h1>
             {article.creator_credit ? (
               <p className="mt-4 text-sm font-medium tracking-[0.04em] text-[var(--muted)] sm:text-base">
-                投稿・制作：{article.creator_credit}
+                by {article.creator_credit}
               </p>
             ) : null}
           </header>

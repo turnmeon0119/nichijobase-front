@@ -139,7 +139,7 @@ export default async function ArticlesPage({ searchParams }: Props) {
 
                     {article.creator_credit ? (
                       <p className="mt-2 text-sm font-medium text-[var(--muted)]">
-                        投稿・制作：{article.creator_credit}
+                        by {article.creator_credit}
                       </p>
                     ) : null}
 
