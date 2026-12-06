@@ -5,21 +5,27 @@ import { createMetadata } from "@/lib/metadata";
 const eventPath = "/events/passing-through";
 
 const firstFloorArtists = [
-  { zone: "1", name: "順平", kind: "ムービー", href: null },
-  { zone: "2", name: "ザンラッキーズ", kind: "ライブペイント", href: null },
-  { zone: "3-1", name: "清水海星", kind: "ライブサウンド", href: null },
+  { zone: "1", name: "順平", nameEn: "Jumpei", kind: "ムービー", href: null },
+  { zone: "2", name: "ザンラッキーズ", nameEn: "zanluckys", kind: "ライブペイント", href: null },
+  { zone: "3-1", name: "清水海星", nameEn: "Shimizu Kaisei", kind: "ライブサウンド", href: null },
   { zone: "3-2", name: "jachella", kind: "ライブサウンド", href: null },
   { zone: "3-3", name: "下町boys", kind: "ライブサウンド", href: null },
   { zone: "4", name: "epices", kind: "アパレル", href: `${eventPath}/artists/epices` },
-  { zone: "5", name: "カフェ“ポエム”", kind: "ドリンク", href: `${eventPath}/artists/cafe-poem` },
+  {
+    zone: "5",
+    name: "カフェ“ポエム”",
+    nameEn: 'Coffee "Poem"',
+    kind: "ドリンク",
+    href: `${eventPath}/artists/cafe-poem`,
+  },
 ] as const;
 
 const secondFloorArtists = [
   { zone: "A", name: "Daddy.wav", kind: "展示", fixed: true, href: null },
   { zone: "B", name: "Air", kind: "展示", fixed: true, href: `${eventPath}/artists/air` },
-  { zone: "C / D / E", name: "が⭐︎ジェームズ", kind: "配置調整中", fixed: false, href: null },
+  { zone: "C / D / E", name: "が⭐︎ジェームズ", nameEn: "Ga⭐︎james", kind: "配置調整中", fixed: false, href: null },
   { zone: "D / E", name: "Rikuo Moriya", kind: "配置調整中", fixed: false, href: null },
-  { zone: "D / E", name: "順平", kind: "配置調整中", fixed: false, href: null },
+  { zone: "D / E", name: "順平", nameEn: "Jumpei", kind: "配置調整中", fixed: false, href: null },
 ] as const;
 
 const zoneColors: Record<string, string> = {
@@ -224,6 +230,7 @@ export default function PassingThroughEventPage() {
                     </div>
                     <p className="mt-7 font-mono text-[10px] tracking-[0.14em] text-black/45">参加者：</p>
                     <h3 className="mt-1 text-2xl font-black">{artist.name}</h3>
+                    {"nameEn" in artist && <p className="mt-1 font-mono text-xs text-black/45">{artist.nameEn}</p>}
                     <p className="mt-3 text-sm text-black/45">
                       {artist.href ? "プロフィールを見る →" : "プロフィール・作品ページ準備中"}
                     </p>
@@ -259,6 +266,7 @@ export default function PassingThroughEventPage() {
                   </div>
                   <p className="mt-7 font-mono text-[10px] tracking-[0.14em] text-black/45">参加者：</p>
                   <h3 className="mt-1 text-2xl font-black">{artist.name}</h3>
+                  {"nameEn" in artist && <p className="mt-1 font-mono text-xs text-black/45">{artist.nameEn}</p>}
                   <p className="mt-3 text-sm text-black/45">
                     {artist.href ? "作品・プロフィールを見る →" : artist.fixed ? "展示面確定" : "C・D・E面の確定後に更新します"}
                   </p>
