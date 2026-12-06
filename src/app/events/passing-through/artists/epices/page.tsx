@@ -74,6 +74,27 @@ export default function EpicesArtistPage() {
             <p className="mt-7">
               民族や古着という枠にとらわれず、異なるものが混ざり合うことで生まれる装いの楽しみをお届けします。
             </p>
+
+            <div
+              lang="en"
+              className="mt-12 border-t border-white/30 pt-9 text-base leading-8 text-white/55 sm:text-lg sm:leading-9"
+            >
+              <p className="font-mono text-xs uppercase tracking-[0.24em] text-[#00efd1]">English</p>
+              <p className="mt-5">
+                Fascinated by the ethnic minority communities of Southeast Asia&apos;s mountainous regions and
+                by beautiful handcrafts from around the world, epices travels to these places, encounters their
+                ways of life and cultures, and selects pieces that carry a sense of the land and the people who
+                live there.
+              </p>
+              <p className="mt-6">
+                By mixing them with items from different eras and backgrounds, epices proposes a free-spirited
+                approach to styling.
+              </p>
+              <p className="mt-6">
+                Moving beyond categories such as ethnic dress or vintage clothing, epices shares the joy of
+                dressing that emerges when different elements come together.
+              </p>
+            </div>
           </div>
 
           <figure className="border border-white/40 bg-white p-2">
