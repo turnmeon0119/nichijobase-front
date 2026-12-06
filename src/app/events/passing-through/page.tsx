@@ -17,7 +17,7 @@ const firstFloorArtists = [
 const secondFloorArtists = [
   { zone: "A", name: "Daddy.wav", kind: "展示", fixed: true, href: null },
   { zone: "B", name: "Air", kind: "展示", work: "出土と5W1H", fixed: true, href: `${eventPath}/artists/air` },
-  { zone: "C / D / E", name: "が☆ジェームズ", kind: "配置調整中", fixed: false, href: null },
+  { zone: "C / D / E", name: "が⭐︎ジェームズ", kind: "配置調整中", fixed: false, href: null },
   { zone: "D / E", name: "Rikuo Moriya", kind: "配置調整中", fixed: false, href: null },
   { zone: "D / E", name: "順平", kind: "配置調整中", fixed: false, href: null },
 ] as const;
@@ -74,7 +74,7 @@ export default function PassingThroughEventPage() {
               className="h-auto w-full"
             />
             <figcaption className="border-t border-black px-2 py-3 font-mono text-xs uppercase tracking-[0.14em]">
-              Main visual / exhibition archive
+              by が⭐︎ジェームズ
             </figcaption>
           </figure>
         </div>
