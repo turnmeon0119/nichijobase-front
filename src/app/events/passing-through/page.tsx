@@ -178,6 +178,9 @@ export default function PassingThroughEventPage() {
                   <div key={`${artist.zone}-${artist.name}`}>{card}</div>
                 );
               })}
+              <div aria-hidden="true" className="hidden min-h-40 bg-white sm:block lg:hidden" />
+              <div aria-hidden="true" className="hidden min-h-40 bg-white lg:block" />
+              <div aria-hidden="true" className="hidden min-h-40 bg-white lg:block" />
             </div>
           </div>
 
@@ -216,6 +219,7 @@ export default function PassingThroughEventPage() {
                   <div key={`${artist.zone}-${artist.name}`}>{card}</div>
                 );
               })}
+              <div aria-hidden="true" className="hidden min-h-40 bg-white sm:block" />
             </div>
           </div>
 
