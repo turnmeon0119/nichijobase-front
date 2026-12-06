@@ -5,21 +5,21 @@ import { createMetadata } from "@/lib/metadata";
 const eventPath = "/events/passing-through";
 
 const firstFloorArtists = [
-  { zone: "①", name: "順平", kind: "ムービー", href: null },
-  { zone: "②", name: "ザンラッキーズ", kind: "ライブペイント", href: null },
-  { zone: "③", name: "清水海星", kind: "ライブ", href: null },
-  { zone: "③", name: "Jachella", kind: "ライブ", href: null },
-  { zone: "③", name: "下町boys", kind: "ライブ", href: null },
-  { zone: "④", name: "epices", kind: "アパレル", href: `${eventPath}/artists/epices` },
-  { zone: "⑤", name: "カフェ“ポエム”", kind: "ドリンク", href: `${eventPath}/artists/cafe-poem` },
+  { zone: "1", name: "順平", kind: "ムービー", href: null },
+  { zone: "2", name: "ザンラッキーズ", kind: "ライブペイント", href: null },
+  { zone: "3-1", name: "清水海星", kind: "ライブ", href: null },
+  { zone: "3-2", name: "jachella", kind: "ライブ", href: null },
+  { zone: "3-3", name: "下町boys", kind: "ライブ", href: null },
+  { zone: "4", name: "epices", kind: "アパレル", href: `${eventPath}/artists/epices` },
+  { zone: "5", name: "カフェ“ポエム”", kind: "ドリンク", href: `${eventPath}/artists/cafe-poem` },
 ] as const;
 
 const secondFloorArtists = [
-  { zone: "A", name: "Daddy.wav", kind: "展示", fixed: true },
-  { zone: "B", name: "Air", kind: "展示", fixed: true },
-  { zone: "C / D / E", name: "が☆ジェームズ", kind: "配置調整中", fixed: false },
-  { zone: "D / E", name: "Rikuo Moriya", kind: "配置調整中", fixed: false },
-  { zone: "D / E", name: "順平", kind: "配置調整中", fixed: false },
+  { zone: "A", name: "Daddy.wav", kind: "展示", fixed: true, href: null },
+  { zone: "B", name: "Air", kind: "展示", fixed: true, href: `${eventPath}/artists/air` },
+  { zone: "C / D / E", name: "が☆ジェームズ", kind: "配置調整中", fixed: false, href: null },
+  { zone: "D / E", name: "Rikuo Moriya", kind: "配置調整中", fixed: false, href: null },
+  { zone: "D / E", name: "順平", kind: "配置調整中", fixed: false, href: null },
 ] as const;
 
 export const metadata = createMetadata({
@@ -38,14 +38,10 @@ export default function PassingThroughEventPage() {
             <p className="font-mono text-xs uppercase tracking-[0.28em] sm:text-sm">
               Nichijo Base / Exhibition channel
             </p>
-            <h1 className="mt-8 text-[clamp(4rem,10vw,9rem)] font-black leading-[0.78] tracking-[-0.095em]">
-              通過する
-              <br />
-              もの
+            <h1 className="mt-8 text-[clamp(3rem,5.4vw,4.5rem)] font-black leading-[1.02] tracking-[-0.075em]">
+              <span className="block whitespace-nowrap">通過するもの</span>
+              <span className="block whitespace-nowrap">変容するもの</span>
             </h1>
-            <p className="mt-7 max-w-lg text-2xl font-medium leading-snug sm:text-4xl">
-              変容するもの。
-            </p>
 
             <div className="mt-10 grid border-y border-black sm:grid-cols-2">
               <div className="py-5 sm:border-r sm:border-black sm:pr-5">
@@ -62,29 +58,9 @@ export default function PassingThroughEventPage() {
 
             <p className="mt-5 text-sm font-semibold">¥1,500-（1 Drink 込）</p>
 
-            <nav className="mt-10 grid gap-2" aria-label="展示会ページ内メニュー">
-              <a
-                href="#floor-guide"
-                className="group flex items-center justify-between border-b border-black py-4 text-lg font-bold hover:text-[#00b7ff]"
-              >
-                1F / 2F フロアガイド
-                <span className="transition group-hover:translate-x-1">→</span>
-              </a>
-              <a
-                href="#artists"
-                className="group flex items-center justify-between border-b border-black py-4 text-lg font-bold hover:text-[#ff2de2]"
-              >
-                参加アーティスト・作品
-                <span className="transition group-hover:translate-x-1">→</span>
-              </a>
-              <Link
-                href="/board"
-                className="group flex items-center justify-between border-b border-black py-4 text-lg font-bold hover:text-[#74d900]"
-              >
-                展示会の掲示板
-                <span className="transition group-hover:translate-x-1">→</span>
-              </Link>
-            </nav>
+            <p className="mt-10 border-t border-black pt-5 font-mono text-sm uppercase tracking-[0.14em]">
+              Presented by paradox@!!!%.com
+            </p>
           </div>
 
           <figure className="relative mx-auto w-full max-w-[48rem] border border-black bg-white p-2 sm:p-4">
@@ -101,28 +77,6 @@ export default function PassingThroughEventPage() {
               Main visual / exhibition archive
             </figcaption>
           </figure>
-        </div>
-      </section>
-
-      <section className="border-b border-black bg-black px-5 py-16 text-white sm:px-8 sm:py-24">
-        <div className="mx-auto max-w-7xl">
-          <p className="font-mono text-xs uppercase tracking-[0.28em] text-[#00efd1]">For QR visitors</p>
-          <div className="mt-5 grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-            <h2 className="text-5xl font-black leading-[0.95] tracking-[-0.06em] sm:text-7xl">
-              作品の横から、
-              <br />
-              展示全体へ。
-            </h2>
-            <div className="max-w-2xl text-base leading-9 text-white/70 sm:text-lg">
-              <p>
-                会場のQRコードから開く作品ページには、作品説明とアーティストプロフィールを掲載します。
-                そこからこの展示会トップ、ほかの作品、掲示板へ移動できます。
-              </p>
-              <p className="mt-5">
-                ブラウザの戻る操作ではなく、各ページにある「展示会トップへ」から会場全体を巡れる設計です。
-              </p>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -152,7 +106,7 @@ export default function PassingThroughEventPage() {
                     className="h-auto w-full"
                   />
                   <figcaption className="border-t border-black px-1 py-2 font-mono text-[9px] uppercase tracking-[0.08em] sm:px-2 sm:text-xs sm:tracking-[0.14em]">
-                    1F layout / ①—⑤ / tap to enlarge
+                    1F layout / 1—5 / tap to enlarge
                   </figcaption>
                 </figure>
               </a>
@@ -233,8 +187,9 @@ export default function PassingThroughEventPage() {
               <p className="mt-3 text-sm font-bold">EXHIBITION</p>
             </div>
             <div className="grid gap-px bg-black sm:grid-cols-2 lg:grid-cols-3">
-              {secondFloorArtists.map((artist) => (
-                <article key={`${artist.zone}-${artist.name}`} className="min-h-40 bg-white p-6">
+              {secondFloorArtists.map((artist) => {
+                const card = (
+                  <article className="min-h-40 bg-white p-6 transition group-hover:bg-[#fff0fb]">
                   <div className="flex items-center justify-between gap-4">
                     <span className="font-mono text-xl font-black text-[#f000cc]">{artist.zone}</span>
                     <span
@@ -247,10 +202,19 @@ export default function PassingThroughEventPage() {
                   </div>
                   <h3 className="mt-7 text-2xl font-black">{artist.name}</h3>
                   <p className="mt-3 text-sm text-black/45">
-                    {artist.fixed ? "展示面確定" : "C・D・E面の確定後に更新します"}
+                    {artist.href ? "作品・プロフィールを見る →" : artist.fixed ? "展示面確定" : "C・D・E面の確定後に更新します"}
                   </p>
                 </article>
-              ))}
+                );
+
+                return artist.href ? (
+                  <Link key={`${artist.zone}-${artist.name}`} href={artist.href} className="group block">
+                    {card}
+                  </Link>
+                ) : (
+                  <div key={`${artist.zone}-${artist.name}`}>{card}</div>
+                );
+              })}
             </div>
           </div>
 

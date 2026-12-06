@@ -143,12 +143,10 @@ export default async function Home() {
             <div className="absolute -right-8 -top-8 size-44 rounded-full bg-[#ff2de2] opacity-80 mix-blend-multiply" />
             <div className="absolute right-16 top-14 size-36 rounded-full bg-[#00efd1] opacity-80 mix-blend-multiply" />
             <p className="relative font-mono text-xs uppercase tracking-[0.24em]">Current channel / Exhibition</p>
-            <h2 className="relative mt-10 text-5xl font-black leading-[0.9] tracking-[-0.07em] sm:text-7xl">
-              通過する
-              <br />
-              もの
+            <h2 className="relative mt-10 text-[clamp(2.35rem,4vw,3.25rem)] font-black leading-[1.05] tracking-[-0.06em]">
+              <span className="block whitespace-nowrap">通過するもの</span>
+              <span className="block whitespace-nowrap">変容するもの</span>
             </h2>
-            <p className="relative mt-4 text-xl font-black">変容するもの</p>
             <p className="relative mt-8 font-bold">DEC. 19 — 20</p>
             <p className="relative mt-3 font-bold group-hover:text-[#ff2de2]">展示会ページへ →</p>
           </div>
