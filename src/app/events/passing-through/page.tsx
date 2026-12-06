@@ -4,6 +4,24 @@ import { createMetadata } from "@/lib/metadata";
 
 const eventPath = "/events/passing-through";
 
+const firstFloorArtists = [
+  { zone: "①", name: "順平", kind: "ムービー" },
+  { zone: "②", name: "ザンラッキーズ", kind: "ライブペイント" },
+  { zone: "③", name: "清水海星", kind: "ライブ" },
+  { zone: "③", name: "Jachella", kind: "ライブ" },
+  { zone: "③", name: "下町boys", kind: "ライブ" },
+  { zone: "④", name: "epices", kind: "アパレル" },
+  { zone: "⑤", name: 'カフェ"ポエム"', kind: "ドリンク" },
+] as const;
+
+const secondFloorArtists = [
+  { zone: "A", name: "Daddy.wav", kind: "展示", fixed: true },
+  { zone: "B", name: "Air", kind: "展示", fixed: true },
+  { zone: "C / D / E", name: "が☆ジェームズ", kind: "配置調整中", fixed: false },
+  { zone: "D / E", name: "Rikuo Moriya", kind: "配置調整中", fixed: false },
+  { zone: "D / E", name: "順平", kind: "配置調整中", fixed: false },
+] as const;
+
 export const metadata = createMetadata({
   title: "通過するもの、変わるもの",
   description: "12月19日・20日に開催する展示会「通過するもの、変わるもの」の案内、参加アーティストと作品の記録。",
@@ -122,24 +140,53 @@ export default function PassingThroughEventPage() {
               <p className="font-mono text-xs uppercase tracking-[0.28em]">Artists / Works</p>
               <h2 className="mt-3 text-5xl font-black tracking-[-0.06em] sm:text-7xl">参加者と作品</h2>
             </div>
-            <span className="rounded-full border border-black px-4 py-2 text-sm font-bold">COMING NEXT</span>
+            <span className="rounded-full border border-black px-4 py-2 text-sm font-bold">11 ARTISTS</span>
           </div>
 
-          <div className="grid gap-px bg-black sm:grid-cols-2 lg:grid-cols-3">
-            {["ARTIST / 01", "ARTIST / 02", "ARTIST / 03"].map((label, index) => (
-              <article key={label} className="min-h-64 bg-white p-7">
-                <p className="font-mono text-xs tracking-[0.2em]">{label}</p>
-                <div
-                  className={`mt-12 size-16 rounded-full ${
-                    index === 0 ? "bg-[#00efd1]" : index === 1 ? "bg-[#ff2de2]" : "bg-[#b8ff00]"
-                  }`}
-                  aria-hidden="true"
-                />
-                <p className="mt-7 max-w-xs leading-7 text-black/55">
-                  プロフィール、出展作品、作品説明をここに掲載します。
-                </p>
-              </article>
-            ))}
+          <div className="grid border-x border-black lg:grid-cols-[9rem_1fr]">
+            <div className="border-b border-black bg-[#b8ff00] p-5 lg:border-b-0 lg:border-r">
+              <p className="text-6xl font-black tracking-[-0.08em]">1F</p>
+              <p className="mt-3 text-sm font-bold">LIVE SPACE</p>
+            </div>
+            <div className="grid gap-px bg-black sm:grid-cols-2 lg:grid-cols-3">
+              {firstFloorArtists.map((artist) => (
+                <article key={`${artist.zone}-${artist.name}`} className="min-h-44 bg-white p-6">
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="text-3xl font-black text-[#00aeea]">{artist.zone}</span>
+                    <span className="rounded-full border border-black px-3 py-1 text-xs font-bold">{artist.kind}</span>
+                  </div>
+                  <h3 className="mt-8 text-2xl font-black">{artist.name}</h3>
+                  <p className="mt-3 text-sm text-black/45">プロフィール・作品ページ準備中</p>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid border-x border-t border-black lg:grid-cols-[9rem_1fr]">
+            <div className="border-b border-black bg-[#ff2de2] p-5 lg:border-b-0 lg:border-r">
+              <p className="text-6xl font-black tracking-[-0.08em]">2F</p>
+              <p className="mt-3 text-sm font-bold">EXHIBITION</p>
+            </div>
+            <div className="grid gap-px bg-black sm:grid-cols-2 lg:grid-cols-3">
+              {secondFloorArtists.map((artist) => (
+                <article key={`${artist.zone}-${artist.name}`} className="min-h-44 bg-white p-6">
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="font-mono text-xl font-black text-[#f000cc]">{artist.zone}</span>
+                    <span
+                      className={`rounded-full px-3 py-1 text-xs font-bold ${
+                        artist.fixed ? "border border-black" : "bg-black text-white"
+                      }`}
+                    >
+                      {artist.kind}
+                    </span>
+                  </div>
+                  <h3 className="mt-8 text-2xl font-black">{artist.name}</h3>
+                  <p className="mt-3 text-sm text-black/45">
+                    {artist.fixed ? "展示面確定" : "C・D・E面の確定後に更新します"}
+                  </p>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -149,20 +196,79 @@ export default function PassingThroughEventPage() {
           <p className="font-mono text-xs uppercase tracking-[0.28em]">Floor guide</p>
           <h2 className="mt-3 text-5xl font-black tracking-[-0.06em] sm:text-7xl">会場の歩き方</h2>
 
-          <div className="mt-10 grid border border-black lg:grid-cols-2">
-            <article className="p-7 sm:p-10 lg:border-r lg:border-black">
-              <p className="text-7xl font-black tracking-[-0.08em] text-[#00b7ff]">1F</p>
-              <h3 className="mt-6 text-2xl font-bold">アーティストと作品を知る</h3>
-              <p className="mt-4 max-w-xl leading-8 text-black/60">
-                作品横のQRコードから、各アーティストのプロフィールと作品説明を読むことができます。
-              </p>
+          <div className="mt-10 grid border border-black xl:grid-cols-2">
+            <article className="p-5 sm:p-8 xl:border-r xl:border-black">
+              <div className="flex flex-wrap items-end justify-between gap-4">
+                <div>
+                  <p className="text-7xl font-black tracking-[-0.08em] text-[#00b7ff]">1F</p>
+                  <h3 className="mt-3 text-2xl font-bold">ライブスペース</h3>
+                </div>
+                <p className="max-w-xs text-sm leading-6 text-black/55">
+                  ライブペイント・ライブ・アパレル・ドリンク
+                </p>
+              </div>
+              <figure className="mt-7 border border-black bg-white p-2">
+                <Image
+                  src="/images/events/passing-through-1f-layout.jpg"
+                  alt="1Fライブスペースの展示レイアウト図"
+                  width={999}
+                  height={1094}
+                  sizes="(min-width: 1280px) 46vw, 100vw"
+                  className="h-auto w-full"
+                />
+                <figcaption className="border-t border-black px-2 py-3 font-mono text-xs uppercase tracking-[0.14em]">
+                  1F layout / ①—⑤
+                </figcaption>
+              </figure>
+              <div className="mt-6 grid gap-2">
+                {firstFloorArtists.map((artist) => (
+                  <div
+                    key={`floor-${artist.zone}-${artist.name}`}
+                    className="grid grid-cols-[3rem_1fr_auto] items-center gap-3 border-b border-black/20 py-3"
+                  >
+                    <strong className="text-2xl text-[#00aeea]">{artist.zone}</strong>
+                    <span className="font-bold">{artist.name}</span>
+                    <span className="text-xs text-black/50">{artist.kind}</span>
+                  </div>
+                ))}
+              </div>
             </article>
-            <article className="border-t border-black p-7 sm:p-10 lg:border-t-0">
-              <p className="text-7xl font-black tracking-[-0.08em] text-[#ff2de2]">2F</p>
-              <h3 className="mt-6 text-2xl font-bold">作品から展示全体へつながる</h3>
-              <p className="mt-4 max-w-xl leading-8 text-black/60">
-                2FのQRコードも同じ作品ページへつながり、作家情報、ほかの作品、掲示板へ移動できます。
-              </p>
+
+            <article className="border-t border-black p-5 sm:p-8 xl:border-t-0">
+              <div className="flex flex-wrap items-end justify-between gap-4">
+                <div>
+                  <p className="text-7xl font-black tracking-[-0.08em] text-[#ff2de2]">2F</p>
+                  <h3 className="mt-3 text-2xl font-bold">展示スペース</h3>
+                </div>
+                <p className="max-w-xs text-sm leading-6 text-black/55">
+                  写真・オブジェクト・ペイント・スケッチ・ZINE
+                </p>
+              </div>
+              <figure className="mt-7 border border-black bg-white p-2">
+                <Image
+                  src="/images/events/passing-through-2f-layout.jpg"
+                  alt="2F展示スペースの展示レイアウト図"
+                  width={989}
+                  height={1097}
+                  sizes="(min-width: 1280px) 46vw, 100vw"
+                  className="h-auto w-full"
+                />
+                <figcaption className="border-t border-black px-2 py-3 font-mono text-xs uppercase tracking-[0.14em]">
+                  2F layout / A—E
+                </figcaption>
+              </figure>
+              <div className="mt-6 grid gap-2">
+                {secondFloorArtists.map((artist) => (
+                  <div
+                    key={`floor-${artist.zone}-${artist.name}`}
+                    className="grid grid-cols-[5.5rem_1fr_auto] items-center gap-3 border-b border-black/20 py-3"
+                  >
+                    <strong className="font-mono text-sm text-[#f000cc]">{artist.zone}</strong>
+                    <span className="font-bold">{artist.name}</span>
+                    <span className="text-xs text-black/50">{artist.kind}</span>
+                  </div>
+                ))}
+              </div>
             </article>
           </div>
 
