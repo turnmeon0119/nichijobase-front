@@ -134,6 +134,35 @@ export default async function Home() {
         </p>
       </div>
 
+      <section className="mx-auto max-w-7xl px-5 pt-16 sm:px-8">
+        <Link
+          href="/events/passing-through"
+          className="group grid overflow-hidden border border-black bg-white transition hover:-translate-y-1 hover:shadow-[12px_12px_0_#00efd1] lg:grid-cols-[0.72fr_1.28fr]"
+        >
+          <div className="relative min-h-72 overflow-hidden border-b border-black p-7 sm:p-10 lg:border-b-0 lg:border-r">
+            <div className="absolute -right-8 -top-8 size-44 rounded-full bg-[#ff2de2] opacity-80 mix-blend-multiply" />
+            <div className="absolute right-16 top-14 size-36 rounded-full bg-[#00efd1] opacity-80 mix-blend-multiply" />
+            <p className="relative font-mono text-xs uppercase tracking-[0.24em]">Current channel / Exhibition</p>
+            <h2 className="relative mt-10 text-5xl font-black leading-[0.9] tracking-[-0.07em] sm:text-7xl">
+              通過する
+              <br />
+              もの
+            </h2>
+            <p className="relative mt-8 font-bold">DEC. 19 — 20</p>
+            <p className="relative mt-3 font-bold group-hover:text-[#ff2de2]">展示会ページへ →</p>
+          </div>
+          <div className="relative min-h-72 overflow-hidden bg-[#006be6]">
+            <Image
+              src="/images/events/passing-through-poster.png"
+              alt="展示会『通過するもの、変わるもの』のポスター"
+              fill
+              sizes="(min-width: 1024px) 64vw, 100vw"
+              className="object-cover object-[center_68%] transition duration-500 group-hover:scale-[1.02]"
+            />
+          </div>
+        </Link>
+      </section>
+
       <section className="mx-auto grid max-w-7xl gap-0 px-5 py-16 sm:px-8 lg:grid-cols-[0.38fr_1fr]">
         <div className="news-flight-panel relative overflow-hidden border-y border-[var(--line)] py-8 lg:border-r lg:pr-10">
           <div className="news-paper-plane" aria-hidden="true">
