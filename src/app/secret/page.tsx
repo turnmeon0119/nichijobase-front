@@ -76,6 +76,12 @@ export default async function SecretPage() {
         <p className="mt-4 max-w-2xl leading-8 text-[#f7f0e7]/65">
           収録より前に交わした話、まだ形になっていない企画、次に持っていく宿題の記録です。
         </p>
+        <a
+          href="https://admin.nichijobase.com/admin/meetings/create"
+          className="mt-7 inline-flex min-h-12 items-center justify-center rounded-full border border-[#e88972]/70 bg-[#e88972]/10 px-5 font-extrabold text-[#f2a18d] transition hover:-translate-y-0.5 hover:bg-[#e88972] hover:text-[#111]"
+        >
+          ＋ MTG内容を投稿
+        </a>
 
         <div className="mt-8 border-t border-[#f7f0e7]/15">
           {notes.length > 0 ? (
