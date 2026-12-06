@@ -56,7 +56,10 @@ export default function PassingThroughEventPage() {
               </div>
             </div>
 
-            <p className="mt-5 text-sm font-semibold">¥1,500-（1 Drink 込）</p>
+            <div className="mt-5 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+              <p className="text-sm font-semibold">¥1,500-（1 Drink 込）</p>
+              <p className="text-xs text-black/60">※コーヒーはドリンクチケットに含まれません。</p>
+            </div>
 
             <p className="mt-10 border-t border-black pt-5 font-mono text-sm uppercase tracking-[0.14em]">
               Presented by paradox@!!!%.com
@@ -147,11 +150,10 @@ export default function PassingThroughEventPage() {
               <p className="font-mono text-xs uppercase tracking-[0.28em]">Artists / Works</p>
               <h2 className="mt-3 text-5xl font-black tracking-[-0.06em] sm:text-7xl">参加者と作品</h2>
             </div>
-            <span className="rounded-full border border-black px-4 py-2 text-sm font-bold">11 ARTISTS</span>
           </div>
 
           <div className="grid border-x border-black lg:grid-cols-[9rem_1fr]">
-            <div className="border-b border-black bg-[#b8ff00] p-5 lg:border-b-0 lg:border-r">
+            <div className="border-b border-black bg-[#00b7ff] p-5 lg:border-b-0 lg:border-r">
               <p className="text-6xl font-black tracking-[-0.08em]">1F</p>
               <p className="mt-3 text-sm font-bold">LIVE SPACE</p>
             </div>
@@ -160,10 +162,11 @@ export default function PassingThroughEventPage() {
                 const card = (
                   <article className="min-h-40 bg-white p-6 transition group-hover:bg-[#edfff9]">
                     <div className="flex items-center justify-between gap-4">
-                      <span className="text-3xl font-black text-[#00aeea]">{artist.zone}</span>
+                      <span className="text-3xl font-black text-[#00b7ff]">{artist.zone}</span>
                       <span className="rounded-full border border-black px-3 py-1 text-xs font-bold">{artist.kind}</span>
                     </div>
-                    <h3 className="mt-7 text-2xl font-black">{artist.name}</h3>
+                    <p className="mt-7 font-mono text-[10px] tracking-[0.14em] text-black/45">参加者：</p>
+                    <h3 className="mt-1 text-2xl font-black">{artist.name}</h3>
                     <p className="mt-3 text-sm text-black/45">
                       {artist.href ? "プロフィールを見る →" : "プロフィール・作品ページ準備中"}
                     </p>
@@ -194,7 +197,7 @@ export default function PassingThroughEventPage() {
                 const card = (
                   <article className="min-h-40 bg-white p-6 transition group-hover:bg-[#fff0fb]">
                   <div className="flex items-center justify-between gap-4">
-                    <span className="font-mono text-xl font-black text-[#f000cc]">{artist.zone}</span>
+                    <span className="font-mono text-xl font-black text-[#ff2de2]">{artist.zone}</span>
                     <span
                       className={`rounded-full px-3 py-1 text-xs font-bold ${
                         artist.fixed ? "border border-black" : "bg-black text-white"
@@ -203,7 +206,8 @@ export default function PassingThroughEventPage() {
                       {artist.kind}
                     </span>
                   </div>
-                  <h3 className="mt-7 text-2xl font-black">{artist.name}</h3>
+                  <p className="mt-7 font-mono text-[10px] tracking-[0.14em] text-black/45">参加者：</p>
+                  <h3 className="mt-1 text-2xl font-black">{artist.name}</h3>
                   {"work" in artist && <p className="mt-2 font-bold">作品：{artist.work}</p>}
                   <p className="mt-3 text-sm text-black/45">
                     {artist.href ? "作品・プロフィールを見る →" : artist.fixed ? "展示面確定" : "C・D・E面の確定後に更新します"}
