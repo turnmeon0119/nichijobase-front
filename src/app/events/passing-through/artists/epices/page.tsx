@@ -132,10 +132,10 @@ export default function EpicesArtistPage() {
               <span className="transition group-hover:translate-x-1">→</span>
             </Link>
             <Link
-              href="/board"
+              href={`${eventPath}#artists`}
               className="group flex min-h-32 items-end justify-between p-6 text-xl font-black transition hover:bg-[#ff2de2]"
             >
-              掲示板を見る
+              参加アーティスト一覧
               <span className="transition group-hover:translate-x-1">→</span>
             </Link>
           </div>

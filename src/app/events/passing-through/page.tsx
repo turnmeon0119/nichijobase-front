@@ -16,7 +16,7 @@ const firstFloorArtists = [
 
 const secondFloorArtists = [
   { zone: "A", name: "Daddy.wav", kind: "展示", fixed: true, href: null },
-  { zone: "B", name: "Air", kind: "展示", fixed: true, href: `${eventPath}/artists/air` },
+  { zone: "B", name: "Air", kind: "展示", work: "出土と5W1H", fixed: true, href: `${eventPath}/artists/air` },
   { zone: "C / D / E", name: "が☆ジェームズ", kind: "配置調整中", fixed: false, href: null },
   { zone: "D / E", name: "Rikuo Moriya", kind: "配置調整中", fixed: false, href: null },
   { zone: "D / E", name: "順平", kind: "配置調整中", fixed: false, href: null },
@@ -201,6 +201,7 @@ export default function PassingThroughEventPage() {
                     </span>
                   </div>
                   <h3 className="mt-7 text-2xl font-black">{artist.name}</h3>
+                  {"work" in artist && <p className="mt-2 font-bold">作品：{artist.work}</p>}
                   <p className="mt-3 text-sm text-black/45">
                     {artist.href ? "作品・プロフィールを見る →" : artist.fixed ? "展示面確定" : "C・D・E面の確定後に更新します"}
                   </p>
@@ -218,20 +219,6 @@ export default function PassingThroughEventPage() {
             </div>
           </div>
 
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              href="/board"
-              className="inline-flex min-h-14 items-center rounded-full bg-black px-7 font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#ff2de2] hover:text-black"
-            >
-              掲示板を見る
-            </Link>
-            <Link
-              href="/"
-              className="inline-flex min-h-14 items-center rounded-full border border-black px-7 font-bold transition hover:-translate-y-0.5"
-            >
-              日常BASEへ戻る
-            </Link>
-          </div>
         </div>
       </section>
     </main>

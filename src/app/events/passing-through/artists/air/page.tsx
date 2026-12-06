@@ -30,7 +30,16 @@ export default function AirArtistPage() {
             <span className="rounded-full border border-black px-4 py-2">2F / B</span>
             <span className="rounded-full bg-black px-4 py-2 text-white">Installation</span>
           </div>
-          <p className="mt-12 font-mono text-sm uppercase tracking-[0.28em]">Air presents</p>
+          <div className="mt-12 grid gap-7 border-y border-black py-7 sm:grid-cols-[0.55fr_1.45fr]">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-[0.24em] text-black/45">Artist</p>
+              <p className="mt-2 text-3xl font-black">Air</p>
+            </div>
+            <div>
+              <p className="font-mono text-xs uppercase tracking-[0.24em] text-black/45">Work</p>
+              <p className="mt-2 text-3xl font-black">出土と5W1H</p>
+            </div>
+          </div>
           <h1 className="mt-4 text-[clamp(3.5rem,11vw,8.5rem)] font-black leading-[0.9] tracking-[-0.08em]">
             出土と5W1H
           </h1>
@@ -141,10 +150,10 @@ export default function AirArtistPage() {
               <span className="transition group-hover:translate-x-1">→</span>
             </Link>
             <Link
-              href="/board"
+              href={`${eventPath}#artists`}
               className="group flex min-h-32 items-end justify-between p-6 text-xl font-black transition hover:bg-[#b8ff00]"
             >
-              掲示板を見る
+              参加アーティスト一覧
               <span className="transition group-hover:translate-x-1">→</span>
             </Link>
           </div>
