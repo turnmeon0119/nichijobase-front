@@ -111,8 +111,7 @@ export default async function ArticlesPage({ searchParams }: Props) {
 
             return (
               <li key={article.id}>
-                <Link
-                  href={`/articles/${article.slug}`}
+                <div
                   className="group grid grid-cols-[1fr_auto] gap-4 py-6 transition hover:bg-white/45 sm:gap-7 sm:py-8"
                 >
                   <div className="min-w-0">
@@ -134,10 +133,19 @@ export default async function ArticlesPage({ searchParams }: Props) {
                     </div>
 
                     <h2 className="text-2xl font-bold leading-tight tracking-[-0.02em] group-hover:text-[var(--accent)] sm:text-3xl">
-                      {highlightKeyword(article.title, keyword)}
+                      <Link href={`/articles/${article.slug}`}>
+                        {highlightKeyword(article.title, keyword)}
+                      </Link>
                     </h2>
 
-                    {article.creator_credit ? (
+                    {article.author ? (
+                      <Link
+                        href={`/authors/${article.author.slug}`}
+                        className="mt-2 inline-flex text-sm font-medium text-[var(--muted)] transition hover:text-[var(--accent)]"
+                      >
+                        by {article.author.name}
+                      </Link>
+                    ) : article.creator_credit ? (
                       <p className="mt-2 text-sm font-medium text-[var(--muted)]">
                         by {article.creator_credit}
                       </p>
@@ -161,7 +169,10 @@ export default async function ArticlesPage({ searchParams }: Props) {
                   </div>
 
                   {article.image_url ? (
-                    <div className="h-20 w-28 overflow-hidden rounded-2xl border border-[var(--line)] bg-white/70 sm:h-28 sm:w-44">
+                    <Link
+                      href={`/articles/${article.slug}`}
+                      className="h-20 w-28 overflow-hidden rounded-2xl border border-[var(--line)] bg-white/70 sm:h-28 sm:w-44"
+                    >
                       <Image
                         src={article.image_url}
                         alt=""
@@ -169,9 +180,9 @@ export default async function ArticlesPage({ searchParams }: Props) {
                         height={240}
                         className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                       />
-                    </div>
+                    </Link>
                   ) : null}
-                </Link>
+                </div>
               </li>
             );
           })}

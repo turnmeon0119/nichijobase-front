@@ -15,6 +15,7 @@ export type ArticleListItem = {
   id: number;
   title: string;
   creator_credit: string | null;
+  author: AuthorSummary | null;
   slug: string;
   excerpt: string | null;
   image_url: string | null;
@@ -27,6 +28,18 @@ export type ArticleListItem = {
   like_count: number;
   empathy_count: number;
   useful_count: number;
+};
+
+export type AuthorSummary = {
+  id: number;
+  name: string;
+  slug: string;
+};
+
+export type AuthorDetail = AuthorSummary & {
+  bio: string | null;
+  articles_count: number;
+  articles: ArticleListItem[];
 };
 
 export type ArticleBlock = {
@@ -207,6 +220,13 @@ export async function getArticlesPage(
 
 export async function getArticleBySlug(slug: string): Promise<ArticleDetail> {
   const json = await fetchApi<ApiResponse<ArticleDetail>>(`/api/articles/${slug}`);
+  return json.data;
+}
+
+export async function getAuthorBySlug(slug: string): Promise<AuthorDetail> {
+  const json = await fetchApi<ApiResponse<AuthorDetail>>(`/api/authors/${slug}`, {
+    next: { revalidate: CONTENT_REVALIDATE_SECONDS },
+  });
   return json.data;
 }
 

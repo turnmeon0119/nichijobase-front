@@ -124,7 +124,14 @@ export default async function ArticleDetailPage({ params }: Props) {
             <h1 className="display-font text-4xl leading-tight sm:text-6xl">
               {article.title}
             </h1>
-            {article.creator_credit ? (
+            {article.author ? (
+              <Link
+                href={`/authors/${article.author.slug}`}
+                className="mt-4 inline-flex text-sm font-medium tracking-[0.04em] text-[var(--muted)] transition hover:text-[var(--accent)] sm:text-base"
+              >
+                by {article.author.name}
+              </Link>
+            ) : article.creator_credit ? (
               <p className="mt-4 text-sm font-medium tracking-[0.04em] text-[var(--muted)] sm:text-base">
                 by {article.creator_credit}
               </p>
