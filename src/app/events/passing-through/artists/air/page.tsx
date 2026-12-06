@@ -5,9 +5,9 @@ const eventPath = "/events/passing-through";
 const artistPath = `${eventPath}/artists/air`;
 
 export const metadata = createMetadata({
-  title: "Air｜出土と5W1H｜通過するもの 変容するもの",
+  title: "Air｜通過するもの 変容するもの",
   description:
-    "終わりを迎えた建築から出土するものを手がかりに、5W1Hで時間のチャプターを額装するAirの作品「出土と5W1H」。",
+    "「出土と5W1H」をキーワードに、終わりを迎えた建築から出土するものを手がかりとして時間のチャプターを額装するAirの展示。",
   path: artistPath,
   image: "/images/events/passing-through-hero.jpg",
 });
@@ -30,18 +30,15 @@ export default function AirArtistPage() {
             <span className="rounded-full border border-black px-4 py-2">2F / B</span>
             <span className="rounded-full bg-black px-4 py-2 text-white">Installation</span>
           </div>
-          <div className="mt-12 grid gap-7 border-y border-black py-7 sm:grid-cols-[0.55fr_1.45fr]">
+          <div className="mt-12 border-y border-black py-7">
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.24em] text-black/45">Artist</p>
               <p className="mt-2 text-3xl font-black">Air</p>
             </div>
-            <div>
-              <p className="font-mono text-xs uppercase tracking-[0.24em] text-black/45">Work</p>
-              <p className="mt-2 text-3xl font-black">出土と5W1H</p>
-            </div>
           </div>
           <h1 className="mt-4 text-[clamp(3.5rem,11vw,8.5rem)] font-black leading-[0.9] tracking-[-0.08em]">
-            出土と5W1H
+            <span className="block font-mono text-[0.16em] uppercase tracking-[0.24em] text-black/45">Works</span>
+            <span className="mt-4 block">作品タイトル</span>
           </h1>
         </div>
       </section>
@@ -68,6 +65,10 @@ export default function AirArtistPage() {
           </aside>
 
           <article className="text-lg leading-9 sm:text-xl sm:leading-10">
+            <div className="mb-10 border-b border-black pb-7">
+              <p className="font-mono text-xs uppercase tracking-[0.24em] text-black/45">Keyword</p>
+              <h2 className="mt-2 text-4xl font-black tracking-[-0.04em] sm:text-5xl">出土と5W1H</h2>
+            </div>
             <p>
               恐竜の化石が出土すると、ひとつの骨から、何千万年も前の地球の姿が見えてくる。同窓会でタイムカプセルを開けると、一枚の写真から、かつての教室や友人の顔が浮かぶ。時間のスケールは違っても、ひとつの物を手がかりに、それがあった頃の世界が広がっていく。
             </p>
@@ -90,7 +91,7 @@ export default function AirArtistPage() {
       <section lang="en" className="border-b border-black bg-black px-5 py-14 text-white sm:px-8 sm:py-24">
         <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[0.65fr_1.35fr]">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.26em] text-white/45">English</p>
+            <p className="font-mono text-xs uppercase tracking-[0.26em] text-white/45">Keyword / English</p>
             <h2 className="mt-4 text-5xl font-black leading-none tracking-[-0.06em]">
               Excavation
               <br />

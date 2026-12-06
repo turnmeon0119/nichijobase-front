@@ -16,11 +16,43 @@ const firstFloorArtists = [
 
 const secondFloorArtists = [
   { zone: "A", name: "Daddy.wav", kind: "展示", fixed: true, href: null },
-  { zone: "B", name: "Air", kind: "展示", work: "出土と5W1H", fixed: true, href: `${eventPath}/artists/air` },
+  { zone: "B", name: "Air", kind: "展示", fixed: true, href: `${eventPath}/artists/air` },
   { zone: "C / D / E", name: "が⭐︎ジェームズ", kind: "配置調整中", fixed: false, href: null },
   { zone: "D / E", name: "Rikuo Moriya", kind: "配置調整中", fixed: false, href: null },
   { zone: "D / E", name: "順平", kind: "配置調整中", fixed: false, href: null },
 ] as const;
+
+const zoneColors: Record<string, string> = {
+  "1": "#f0441f",
+  A: "#f0441f",
+  "2": "#0877d9",
+  B: "#0877d9",
+  "3": "#f0d900",
+  C: "#f0d900",
+  "4": "#63a83b",
+  D: "#63a83b",
+  "5": "#7c3597",
+  E: "#7c3597",
+};
+
+function ZoneLabel({ zone, className }: { zone: string; className: string }) {
+  const parts = zone.split(" / ");
+
+  return (
+    <span className={className} aria-label={`展示位置 ${zone}`}>
+      {parts.map((part, index) => {
+        const colorKey = part.split("-")[0];
+
+        return (
+          <span key={part}>
+            {index > 0 && <span className="text-black/30"> / </span>}
+            <span style={{ color: zoneColors[colorKey] }}>{part}</span>
+          </span>
+        );
+      })}
+    </span>
+  );
+}
 
 export const metadata = createMetadata({
   title: "通過するもの 変容するもの",
@@ -162,7 +194,7 @@ export default function PassingThroughEventPage() {
                 const card = (
                   <article className="min-h-40 bg-white p-6 transition group-hover:bg-[#edfff9]">
                     <div className="flex items-center justify-between gap-4">
-                      <span className="text-3xl font-black text-[#00b7ff]">{artist.zone}</span>
+                      <ZoneLabel zone={artist.zone} className="text-3xl font-black" />
                       <span className="rounded-full border border-black px-3 py-1 text-xs font-bold">{artist.kind}</span>
                     </div>
                     <p className="mt-7 font-mono text-[10px] tracking-[0.14em] text-black/45">参加者：</p>
@@ -197,7 +229,7 @@ export default function PassingThroughEventPage() {
                 const card = (
                   <article className="min-h-40 bg-white p-6 transition group-hover:bg-[#fff0fb]">
                   <div className="flex items-center justify-between gap-4">
-                    <span className="font-mono text-xl font-black text-[#ff2de2]">{artist.zone}</span>
+                    <ZoneLabel zone={artist.zone} className="font-mono text-xl font-black" />
                     <span
                       className={`rounded-full px-3 py-1 text-xs font-bold ${
                         artist.fixed ? "border border-black" : "bg-black text-white"
@@ -208,7 +240,6 @@ export default function PassingThroughEventPage() {
                   </div>
                   <p className="mt-7 font-mono text-[10px] tracking-[0.14em] text-black/45">参加者：</p>
                   <h3 className="mt-1 text-2xl font-black">{artist.name}</h3>
-                  {"work" in artist && <p className="mt-2 font-bold">作品：{artist.work}</p>}
                   <p className="mt-3 text-sm text-black/45">
                     {artist.href ? "作品・プロフィールを見る →" : artist.fixed ? "展示面確定" : "C・D・E面の確定後に更新します"}
                   </p>
