@@ -2,16 +2,16 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 const REQUIRED_TAPS = 5;
-const RESET_MS = 1800;
+const RESET_MS = 3000;
 const SECRET_EVENT = "nichijobase:secret-door-open";
 
 export default function SecretLogo() {
   const pathname = usePathname();
   const isHome = pathname === "/";
-  const [, setTapCount] = useState(0);
+  const tapCount = useRef(0);
   const resetTimer = useRef<number | null>(null);
 
   useEffect(() => {
@@ -27,20 +27,19 @@ export default function SecretLogo() {
       window.clearTimeout(resetTimer.current);
     }
 
-    setTapCount((current) => {
-      const nextCount = current + 1;
+    tapCount.current += 1;
 
-      if (nextCount >= REQUIRED_TAPS) {
-        window.dispatchEvent(new Event(SECRET_EVENT));
-        return 0;
-      }
+    if (tapCount.current >= REQUIRED_TAPS) {
+      tapCount.current = 0;
+      resetTimer.current = null;
+      window.dispatchEvent(new Event(SECRET_EVENT));
+      return;
+    }
 
-      resetTimer.current = window.setTimeout(() => {
-        setTapCount(0);
-      }, RESET_MS);
-
-      return nextCount;
-    });
+    resetTimer.current = window.setTimeout(() => {
+      tapCount.current = 0;
+      resetTimer.current = null;
+    }, RESET_MS);
   };
 
   return (

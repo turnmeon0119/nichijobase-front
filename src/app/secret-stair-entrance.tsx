@@ -22,27 +22,21 @@ export default function SecretStairEntrance() {
   }
 
   return (
-    <div className="secret-stair-wrap" role="status" aria-live="polite">
-      <Link href="/secret" className="secret-stair-link" aria-label="地下通路へ進む">
-        <span>
-          <span className="editorial-label">hidden stairs</span>
-          <span className="secret-stair-title">地下通路へ</span>
-        </span>
-        <span className="secret-stair-illustration" aria-hidden="true">
-          <span className="secret-stair-hatch" />
-          <span className="secret-stair-hole" />
-          <span className="secret-stair-ladder secret-stair-ladder-left" />
-          <span className="secret-stair-ladder secret-stair-ladder-right" />
-          <span className="secret-stair-rung secret-stair-rung-1" />
-          <span className="secret-stair-rung secret-stair-rung-2" />
-          <span className="secret-stair-rung secret-stair-rung-3" />
-          <span className="secret-stair-step secret-stair-step-1" />
-          <span className="secret-stair-step secret-stair-step-2" />
-          <span className="secret-stair-step secret-stair-step-3" />
-          <span className="secret-stair-step secret-stair-step-4" />
-          <span className="secret-stair-glow" />
-        </span>
+    <div className="secret-door-panel" role="status" aria-live="polite">
+      <button
+        type="button"
+        className="secret-door-close"
+        onClick={() => setIsVisible(false)}
+        aria-label="地下通路の入口を閉じる"
+      >
+        ×
+      </button>
+      <span className="editorial-label">hidden stairs</span>
+      <Link href="/secret" className="secret-door-link" aria-label="地下通路へ進む">
+        <span className="secret-door-icon" aria-hidden="true" />
+        <span>地下通路へ降りる</span>
       </Link>
+      <p className="secret-door-note">入口が開きました。この表示は閉じるまで画面右下に残ります。</p>
     </div>
   );
 }
