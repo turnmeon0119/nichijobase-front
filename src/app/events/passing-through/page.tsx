@@ -9,7 +9,7 @@ const firstFloorArtists = [
   { zone: "2", name: "ザンラッキーズ", nameEn: "zanluckys", kind: "ライブペイント", href: null },
   { zone: "3-1", name: "清水海星", nameEn: "Shimizu Kaisei", kind: "ライブサウンド", href: null },
   { zone: "3-2", name: "jachella", kind: "ライブサウンド", href: null },
-  { zone: "3-3", name: "下町boys", kind: "ライブサウンド", href: null },
+  { zone: "3-3", name: "下町boys", nameEn: "Shitamachi Boys", kind: "ライブサウンド", href: null },
   { zone: "4", name: "epices", kind: "アパレル", href: `${eventPath}/artists/epices` },
   {
     zone: "5",
@@ -223,7 +223,7 @@ export default function PassingThroughEventPage() {
             <div className="grid gap-px bg-black sm:grid-cols-2 lg:grid-cols-3">
               {firstFloorArtists.map((artist) => {
                 const card = (
-                  <article className="min-h-40 bg-white p-6 transition group-hover:bg-[#edfff9]">
+                  <article className="h-full min-h-40 bg-white p-6 transition group-hover:bg-[#edfff9]">
                     <div className="flex items-center justify-between gap-4">
                       <ZoneLabel zone={artist.zone} className="text-3xl font-black" />
                       <KindLabel kind={artist.kind} />
@@ -238,11 +238,11 @@ export default function PassingThroughEventPage() {
                 );
 
                 return artist.href ? (
-                  <Link key={`${artist.zone}-${artist.name}`} href={artist.href} className="group block">
+                  <Link key={`${artist.zone}-${artist.name}`} href={artist.href} className="group block h-full">
                     {card}
                   </Link>
                 ) : (
-                  <div key={`${artist.zone}-${artist.name}`}>{card}</div>
+                  <div key={`${artist.zone}-${artist.name}`} className="h-full">{card}</div>
                 );
               })}
               <div aria-hidden="true" className="hidden min-h-40 bg-white sm:block lg:hidden" />
@@ -259,7 +259,7 @@ export default function PassingThroughEventPage() {
             <div className="grid gap-px bg-black sm:grid-cols-2 lg:grid-cols-3">
               {secondFloorArtists.map((artist) => {
                 const card = (
-                  <article className="min-h-40 bg-white p-6 transition group-hover:bg-[#fff0fb]">
+                  <article className="h-full min-h-40 bg-white p-6 transition group-hover:bg-[#fff0fb]">
                   <div className="flex items-center justify-between gap-4">
                     <ZoneLabel zone={artist.zone} className="font-mono text-xl font-black" />
                     <KindLabel kind={artist.kind} inverted={!artist.fixed} />
@@ -274,11 +274,11 @@ export default function PassingThroughEventPage() {
                 );
 
                 return artist.href ? (
-                  <Link key={`${artist.zone}-${artist.name}`} href={artist.href} className="group block">
+                  <Link key={`${artist.zone}-${artist.name}`} href={artist.href} className="group block h-full">
                     {card}
                   </Link>
                 ) : (
-                  <div key={`${artist.zone}-${artist.name}`}>{card}</div>
+                  <div key={`${artist.zone}-${artist.name}`} className="h-full">{card}</div>
                 );
               })}
               <div aria-hidden="true" className="hidden min-h-40 bg-white sm:block" />
