@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getMeetingNotes } from "@/lib/api";
 import { createMetadata } from "@/lib/metadata";
+import MeetingNoteForm from "./meeting-note-form";
 
 export const metadata = createMetadata({
   title: "地下通路",
@@ -76,36 +77,38 @@ export default async function SecretPage() {
         <p className="mt-4 max-w-2xl leading-8 text-[#f7f0e7]/65">
           収録より前に交わした話、まだ形になっていない企画、次に持っていく宿題の記録です。
         </p>
-        <a
-          href="https://admin.nichijobase.com/admin/meetings/create"
-          className="mt-7 inline-flex min-h-12 items-center justify-center rounded-full border border-[#e88972]/70 bg-[#e88972]/10 px-5 font-extrabold text-[#f2a18d] transition hover:-translate-y-0.5 hover:bg-[#e88972] hover:text-[#111]"
-        >
-          ＋ MTG内容を投稿
-        </a>
+        <MeetingNoteForm />
 
         <div className="mt-8 border-t border-[#f7f0e7]/15">
           {notes.length > 0 ? (
             notes.map((note, index) => (
-              <Link
+              <div
                 key={note.id}
-                href={`/secret/meetings/${note.slug}`}
                 className="group grid gap-3 border-b border-[#f7f0e7]/15 py-6 transition hover:border-[#e88972]/60 sm:grid-cols-[7rem_1fr_auto] sm:items-center"
               >
                 <span className="font-mono text-sm text-[#f7f0e7]/45">
                   {String(index + 1).padStart(2, "0")} / {formatDate(note.meeting_date)}
                 </span>
-                <span>
+                <Link href={`/secret/meetings/${note.slug}`}>
                   <strong className="block text-xl transition group-hover:text-[#e88972] sm:text-2xl">
                     {note.title}
                   </strong>
                   {note.participants ? (
                     <span className="mt-2 block text-sm text-[#f7f0e7]/50">参加：{note.participants}</span>
                   ) : null}
+                </Link>
+                <span className="flex flex-wrap items-center gap-2">
+                  <span className="w-fit rounded-full border border-[#f7f0e7]/20 px-3 py-1 text-xs text-[#f7f0e7]/60">
+                    {stageLabels[note.stage]}
+                  </span>
+                  <Link
+                    href={`/secret/meetings/${note.slug}/edit`}
+                    className="rounded-full border border-[#e88972]/45 px-3 py-1 text-xs font-bold text-[#f2a18d] transition hover:bg-[#e88972] hover:text-[#111]"
+                  >
+                    編集
+                  </Link>
                 </span>
-                <span className="w-fit rounded-full border border-[#f7f0e7]/20 px-3 py-1 text-xs text-[#f7f0e7]/60">
-                  {stageLabels[note.stage]}
-                </span>
-              </Link>
+              </div>
             ))
           ) : (
             <p className="py-10 leading-8 text-[#f7f0e7]/50">

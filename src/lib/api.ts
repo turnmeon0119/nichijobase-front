@@ -162,6 +162,16 @@ export type MeetingNoteDetail = MeetingNoteListItem & {
   decisions: string | null;
 };
 
+export type MeetingNoteInput = {
+  title: string;
+  meeting_date: string;
+  participants?: string;
+  summary: string;
+  decisions?: string;
+  stage: MeetingNoteListItem["stage"];
+  podcast_url?: string;
+};
+
 
 type ApiResponse<T> = {
   data: T;
@@ -248,6 +258,25 @@ export async function getMeetingNotes(): Promise<MeetingNoteListItem[]> {
 
 export async function getMeetingNoteBySlug(slug: string): Promise<MeetingNoteDetail> {
   const json = await fetchApi<ApiResponse<MeetingNoteDetail>>(`/api/meeting-notes/${slug}`);
+  return json.data;
+}
+
+export async function createMeetingNote(input: MeetingNoteInput): Promise<MeetingNoteDetail> {
+  const json = await fetchApi<ApiResponse<MeetingNoteDetail>>("/api/meeting-notes", {
+    method: "POST",
+    body: JSON.stringify(input),
+  });
+  return json.data;
+}
+
+export async function updateMeetingNote(
+  slug: string,
+  input: MeetingNoteInput,
+): Promise<MeetingNoteDetail> {
+  const json = await fetchApi<ApiResponse<MeetingNoteDetail>>(`/api/meeting-notes/${slug}`, {
+    method: "PUT",
+    body: JSON.stringify(input),
+  });
   return json.data;
 }
 
