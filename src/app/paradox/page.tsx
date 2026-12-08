@@ -66,8 +66,38 @@ export default function ParadoxPage() {
           <div className="mt-5 grid border-y border-black py-6 lg:grid-cols-[0.72fr_1.28fr] lg:items-end">
             <h2 className="text-5xl font-black leading-none tracking-[-0.06em] sm:text-7xl">FIND GOOD<br />PALETTE</h2>
             <p className="mt-6 max-w-2xl text-base leading-8 text-black/60 lg:mt-0">
-              paradox@!!!%.com のアパレルアーカイブ。写真やアイテム情報は、ここから順次追加していきます。
+              paradox@!!!%.com のアパレルアーカイブ。異なるグラフィックとボディを、ひとつずつ記録していきます。
             </p>
+          </div>
+
+          <div className="mt-8 grid border border-black lg:grid-cols-2">
+            <figure className="border-b border-black bg-[#f5f5f5] p-3 sm:p-6 lg:border-b-0 lg:border-r">
+              <Image
+                src="/images/paradox/find-good-palette-sweatshirt.png"
+                alt="FIND GOOD PALETTEのグラフィックをプリントした黒いスウェット"
+                width={1500}
+                height={1500}
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="h-auto w-full"
+              />
+              <figcaption className="border-t border-black px-2 py-3 font-mono text-xs uppercase tracking-[0.14em]">
+                Black / Find Good Palette
+              </figcaption>
+            </figure>
+
+            <figure className="bg-[#f7f5ef] p-3 sm:p-6">
+              <Image
+                src="/images/paradox/off-white-illustration-sweatshirt.png"
+                alt="カラフルな手描きイラストをプリントしたオフホワイトのスウェット"
+                width={2000}
+                height={2000}
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="h-auto w-full"
+              />
+              <figcaption className="border-t border-black px-2 py-3 font-mono text-xs uppercase tracking-[0.14em]">
+                Off-white / Illustration
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>
