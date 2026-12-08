@@ -1,15 +1,21 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { Metadata } from "next";
 import { createMetadata } from "@/lib/metadata";
 
 const pagePath = "/paradox";
 
-export const metadata = createMetadata({
-  title: "paradox@!!!%.com",
-  description: "日常BASEにつながる、アパレルブランド兼クリエイティブチーム paradox@!!!%.com のアーカイブ。",
-  path: pagePath,
-  image: "/images/paradox/find-good-play-better-sweatshirt.png",
-});
+export const metadata: Metadata = {
+  ...createMetadata({
+    title: "paradox@!!!%.com",
+    description: "日常BASEにつながる、アパレルブランド兼クリエイティブチーム paradox@!!!%.com のアーカイブ。",
+    path: pagePath,
+    image: "/images/paradox/find-good-play-better-sweatshirt.png",
+  }),
+  icons: {
+    icon: [{ url: "/images/paradox/paradox-favicon.gif", type: "image/gif" }],
+  },
+};
 
 export default function ParadoxPage() {
   return (
@@ -44,19 +50,17 @@ export default function ParadoxPage() {
           </div>
         </div>
 
-        <figure className="relative min-h-[75svh] overflow-hidden bg-white">
-          <Image
-            src="/images/paradox/then-what-main-visual.png"
-            alt="赤い線と黒い手書き文字で描かれたparadox@!!!%.comのメインビジュアル"
-            fill
-            priority
-            sizes="(min-width: 1024px) 64vw, 100vw"
-            className="object-cover"
-          />
-          <figcaption className="absolute bottom-4 left-4 border border-black bg-white px-3 py-2 font-mono text-xs uppercase tracking-[0.14em] sm:bottom-8 sm:left-8">
-            Main visual / Then what ...?
-          </figcaption>
-        </figure>
+        <div className="relative flex min-h-[54svh] items-center justify-center overflow-hidden bg-white lg:min-h-[75svh]">
+          <p
+            aria-label="P for paradox"
+            className="select-none text-[clamp(13rem,39vw,38rem)] font-black leading-[0.72] tracking-[-0.14em] text-black"
+          >
+            P
+          </p>
+          <p className="absolute bottom-4 left-4 border border-black bg-white px-3 py-2 font-mono text-xs uppercase tracking-[0.14em] sm:bottom-8 sm:left-8">
+            P / paradox@!!!%.com
+          </p>
+        </div>
       </section>
 
       <section className="border-b border-black px-5 py-16 sm:px-8 sm:py-24">

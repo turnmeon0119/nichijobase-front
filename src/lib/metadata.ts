@@ -27,6 +27,9 @@ export function createMetadata({
     metadataBase: new URL(siteUrl),
     title: pageTitle,
     description,
+    icons: {
+      icon: [{ url: "/nichijo-favicon.svg", type: "image/svg+xml" }],
+    },
     alternates: {
       canonical: path,
     },
