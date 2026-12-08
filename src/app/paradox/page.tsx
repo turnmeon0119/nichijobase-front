@@ -64,20 +64,24 @@ export default function ParadoxPage() {
         <div className="mx-auto max-w-7xl">
           <p className="font-mono text-sm uppercase tracking-[0.24em]">Apparel archive</p>
           <div className="mt-5 grid border-y border-black py-6 lg:grid-cols-[0.72fr_1.28fr] lg:items-end">
-            <h2 className="text-5xl font-black leading-none tracking-[-0.06em] sm:text-7xl">FIND GOOD<br />PALETTE</h2>
+            <h2 className="text-5xl font-black leading-none tracking-[-0.06em] sm:text-7xl">APPAREL<br />ARCHIVE</h2>
             <p className="mt-6 max-w-2xl text-base leading-8 text-black/60 lg:mt-0">
               paradox@!!!%.com のアパレルアーカイブ。異なるグラフィックとボディを、ひとつずつ記録していきます。
             </p>
           </div>
 
-          <div className="mt-8 grid border border-black lg:grid-cols-2">
-            <figure className="border-b border-black bg-[#f5f5f5] p-3 sm:p-6 lg:border-b-0 lg:border-r">
+          <div className="mt-10 flex items-end justify-between border border-black px-4 py-4 sm:px-6">
+            <h3 className="text-4xl font-black tracking-[-0.06em] sm:text-6xl">TOPS</h3>
+            <p className="font-mono text-xs uppercase tracking-[0.16em] text-black/45">Sweatshirts</p>
+          </div>
+          <div className="grid gap-px border-x border-b border-black bg-black lg:grid-cols-3">
+            <figure className="bg-[#f5f5f5] p-3 sm:p-5">
               <Image
                 src="/images/paradox/find-good-palette-sweatshirt.png"
                 alt="FIND GOOD PALETTEのグラフィックをプリントした黒いスウェット"
                 width={2000}
                 height={2000}
-                sizes="(min-width: 1024px) 50vw, 100vw"
+                sizes="(min-width: 1024px) 33vw, 100vw"
                 className="h-auto w-full"
               />
               <figcaption className="border-t border-black px-2 py-3 font-mono text-xs uppercase tracking-[0.14em]">
@@ -85,17 +89,65 @@ export default function ParadoxPage() {
               </figcaption>
             </figure>
 
-            <figure className="bg-[#f7f5ef] p-3 sm:p-6">
+            <figure className="bg-[#f7f5ef] p-3 sm:p-5">
               <Image
                 src="/images/paradox/off-white-illustration-sweatshirt.png"
                 alt="カラフルな手描きイラストをプリントしたオフホワイトのスウェット"
+                width={2000}
+                height={2000}
+                sizes="(min-width: 1024px) 33vw, 100vw"
+                className="h-auto w-full"
+              />
+              <figcaption className="border-t border-black px-2 py-3 font-mono text-xs uppercase tracking-[0.14em]">
+                Off-white / Illustration
+              </figcaption>
+            </figure>
+
+            <figure className="bg-[#eef1f6] p-3 sm:p-5">
+              <Image
+                src="/images/paradox/loupe-navy-sweatshirt.png"
+                alt="ルーペのグラフィックをプリントしたネイビーのスウェット"
+                width={2000}
+                height={2000}
+                sizes="(min-width: 1024px) 33vw, 100vw"
+                className="h-auto w-full"
+              />
+              <figcaption className="border-t border-black px-2 py-3 font-mono text-xs uppercase tracking-[0.14em]">
+                Navy / Loupe
+              </figcaption>
+            </figure>
+          </div>
+
+          <div className="mt-10 flex items-end justify-between border border-black px-4 py-4 sm:px-6">
+            <h3 className="text-4xl font-black tracking-[-0.06em] sm:text-6xl">CAP</h3>
+            <p className="font-mono text-xs uppercase tracking-[0.16em] text-black/45">Headwear</p>
+          </div>
+          <div className="grid gap-px border-x border-b border-black bg-black lg:grid-cols-2">
+            <figure className="bg-[#f5f5f5] p-3 sm:p-6">
+              <Image
+                src="/images/paradox/paradox-beanie.png"
+                alt="paradox@!!!%.comのグラフィックをプリントしたネイビーのビーニー"
                 width={2000}
                 height={2000}
                 sizes="(min-width: 1024px) 50vw, 100vw"
                 className="h-auto w-full"
               />
               <figcaption className="border-t border-black px-2 py-3 font-mono text-xs uppercase tracking-[0.14em]">
-                Off-white / Illustration
+                Navy / Beanie
+              </figcaption>
+            </figure>
+
+            <figure className="bg-[#f5f5f5] p-3 sm:p-6">
+              <Image
+                src="/images/paradox/paradox-cap.png"
+                alt="白いグラフィックをプリントした黒いキャップ"
+                width={2000}
+                height={2000}
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="h-auto w-full"
+              />
+              <figcaption className="border-t border-black px-2 py-3 font-mono text-xs uppercase tracking-[0.14em]">
+                Black / Cap
               </figcaption>
             </figure>
           </div>
