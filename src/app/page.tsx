@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { getArticles, getBoardThreads, getNewsItems } from "@/lib/api";
-import { programs } from "@/lib/site-content";
 import SecretStairEntrance from "./secret-stair-entrance";
 
 export default async function Home() {
@@ -10,8 +9,6 @@ export default async function Home() {
     getBoardThreads().catch(() => []),
     getNewsItems().catch(() => []),
   ]);
-
-  const latestNews = newsItems.slice(0, 3);
 
   return (
     <main className="overflow-hidden pb-24">
@@ -181,67 +178,6 @@ export default async function Home() {
         </Link>
       </section>
 
-      <section className="mx-auto grid max-w-7xl gap-0 px-5 py-16 sm:px-8 lg:grid-cols-[0.38fr_1fr]">
-        <div className="news-flight-panel relative overflow-hidden border-y border-[var(--line)] py-8 lg:border-r lg:pr-10">
-          <div className="news-paper-plane" aria-hidden="true">
-            <span />
-            <span />
-            <span />
-          </div>
-          <p className="editorial-label">News</p>
-          <h2 className="display-font mt-3 text-5xl leading-none sm:text-6xl">News</h2>
-          <Link href="/news" className="mt-8 inline-flex text-sm font-semibold hover:text-[var(--accent)]">
-            すべて見る →
-          </Link>
-        </div>
-        <div className="divide-y divide-[var(--line)] border-y border-[var(--line)] lg:border-l-0">
-          {latestNews.map((item) => (
-            <Link href={`/news/${item.slug}`} key={item.slug} className="group grid gap-3 px-0 py-6 sm:grid-cols-[10rem_1fr] lg:px-10">
-              <time className="font-mono text-sm tracking-[0.08em] text-[var(--muted)]">
-                {new Intl.DateTimeFormat("ja-JP", {
-                  year: "numeric",
-                  month: "2-digit",
-                  day: "2-digit",
-                })
-                  .format(new Date(item.published_at))
-                  .replaceAll("/", ".")}
-              </time>
-              <span className="text-lg font-semibold tracking-[0.04em] group-hover:text-[var(--accent)]">{item.title}</span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-5 pb-16 sm:px-8">
-        <div className="border-y border-[var(--line)] py-10">
-          <div className="flex flex-wrap items-end justify-between gap-5">
-            <div>
-              <p className="editorial-label">Hidden paths</p>
-              <h2 className="display-font mt-3 text-5xl leading-none sm:text-6xl">Base map</h2>
-              <p className="mt-4 max-w-xl text-sm leading-7 text-[var(--muted)] sm:text-base">
-                気になる入口から、日常BASEをのぞいてみてください。
-              </p>
-            </div>
-            <div className="flex items-center gap-5">
-              <div className="swing-mark hidden sm:block" aria-hidden="true">
-                <span className="swing-rope swing-rope-left" />
-                <span className="swing-rope swing-rope-right" />
-                <span className="swing-seat" />
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
-            {programs.map((program) => (
-              <Link key={program.title} href={program.href} className="group rounded-3xl border border-[var(--line)] bg-[var(--surface)] p-6 hover:-translate-y-1 hover:border-[var(--accent)]">
-                <p className="editorial-label">Explore</p>
-                <h3 className="display-font mt-5 text-3xl group-hover:text-[var(--accent)]">{program.title}</h3>
-                <p className="mt-4 text-sm leading-7 text-[var(--muted)]">{program.description}</p>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
     </main>
   );
 }
