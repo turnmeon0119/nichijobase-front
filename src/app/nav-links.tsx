@@ -4,7 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const navItems = [
-  { href: "/programs", label: "programs", jp: "企画ぅう" },
+  { href: "/", label: "top", jp: "トップ" },
+  { href: "/#event-news", label: "EVENT NEWS!!!", jp: "イベント" },
   { href: "/news", label: "news", jp: "お知らせぇ" },
   { href: "/articles", label: "articles", jp: "読みものぉ" },
   { href: "/board", label: "board", jp: "掲示板んんん" },
@@ -16,6 +17,10 @@ const navItems = [
 ];
 
 function isActive(pathname: string, href: string): boolean {
+  if (href.includes("#")) {
+    return false;
+  }
+
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 

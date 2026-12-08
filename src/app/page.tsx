@@ -134,7 +134,13 @@ export default async function Home() {
         </p>
       </div>
 
-      <section className="mx-auto max-w-7xl px-5 pt-16 sm:px-8">
+      <section id="event-news" className="mx-auto max-w-7xl scroll-mt-32 px-5 pt-16 sm:px-8">
+        <div className="border border-b-0 border-black bg-[#ff2de2] px-5 py-5 sm:px-8 sm:py-7">
+          <p className="font-mono text-xs uppercase tracking-[0.24em]">What&apos;s happening on base</p>
+          <h2 className="mt-2 text-[clamp(2.7rem,7vw,6.5rem)] font-black leading-[0.85] tracking-[-0.07em]">
+            EVENT NEWS!!!
+          </h2>
+        </div>
         <Link
           href="/events/passing-through"
           className="group grid overflow-hidden border border-black bg-white transition hover:-translate-y-1 hover:shadow-[12px_12px_0_#00efd1] lg:grid-cols-[0.72fr_1.28fr]"
@@ -142,7 +148,7 @@ export default async function Home() {
           <div className="relative min-h-72 overflow-hidden border-b border-black p-7 sm:p-10 lg:border-b-0 lg:border-r">
             <div className="absolute -right-8 -top-8 size-44 rounded-full bg-[#ff2de2] opacity-80 mix-blend-multiply" />
             <div className="absolute right-16 top-14 size-36 rounded-full bg-[#00efd1] opacity-80 mix-blend-multiply" />
-            <p className="relative font-mono text-xs uppercase tracking-[0.24em]">Current channel / Exhibition</p>
+            <p className="relative font-mono text-xs uppercase tracking-[0.24em]">Event / Exhibition</p>
             <h2 className="relative mt-10 text-[clamp(2.35rem,4vw,3.25rem)] font-black leading-[1.05] tracking-[-0.06em]">
               <span className="block whitespace-nowrap">通過するもの</span>
               <span className="block whitespace-nowrap">変容するもの</span>
@@ -222,7 +228,6 @@ export default async function Home() {
                 <span className="swing-rope swing-rope-right" />
                 <span className="swing-seat" />
               </div>
-              <Link href="/programs" className="text-sm font-semibold hover:text-[var(--accent)]">programs →</Link>
             </div>
           </div>
 
