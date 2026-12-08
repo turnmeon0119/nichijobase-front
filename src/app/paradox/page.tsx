@@ -8,7 +8,7 @@ export const metadata = createMetadata({
   title: "paradox@!!!%.com",
   description: "日常BASEにつながる、アパレルブランド兼クリエイティブチーム paradox@!!!%.com のアーカイブ。",
   path: pagePath,
-  image: "/images/paradox/find-good-palette-sweatshirt.png",
+  image: "/images/paradox/find-good-play-better-sweatshirt.png",
 });
 
 export default function ParadoxPage() {
@@ -44,18 +44,17 @@ export default function ParadoxPage() {
           </div>
         </div>
 
-        <figure className="relative flex items-center justify-center bg-[#f5f5f5] p-3 sm:p-8 lg:p-12">
+        <figure className="relative min-h-[75svh] overflow-hidden bg-white">
           <Image
-            src="/images/paradox/find-good-palette-sweatshirt.png"
-            alt="FIND GOOD PALETTEのグラフィックをプリントした黒いスウェット"
-            width={2000}
-            height={2000}
+            src="/images/paradox/then-what-main-visual.png"
+            alt="赤い線と黒い手書き文字で描かれたparadox@!!!%.comのメインビジュアル"
+            fill
             priority
             sizes="(min-width: 1024px) 64vw, 100vw"
-            className="h-auto w-full max-w-[58rem]"
+            className="object-cover"
           />
           <figcaption className="absolute bottom-4 left-4 border border-black bg-white px-3 py-2 font-mono text-xs uppercase tracking-[0.14em] sm:bottom-8 sm:left-8">
-            Find Good Palette / Sweatshirt
+            Main visual / Then what ...?
           </figcaption>
         </figure>
       </section>
@@ -77,15 +76,15 @@ export default function ParadoxPage() {
           <div className="grid gap-px border-x border-b border-black bg-black lg:grid-cols-3">
             <figure className="bg-[#f5f5f5] p-3 sm:p-5">
               <Image
-                src="/images/paradox/find-good-palette-sweatshirt.png"
-                alt="FIND GOOD PALETTEのグラフィックをプリントした黒いスウェット"
+                src="/images/paradox/find-good-play-better-sweatshirt.png"
+                alt="FIND GOOD PLAY BETTERのグラフィックをプリントした黒いスウェット"
                 width={2000}
                 height={2000}
                 sizes="(min-width: 1024px) 33vw, 100vw"
                 className="h-auto w-full"
               />
               <figcaption className="border-t border-black px-2 py-3 font-mono text-xs uppercase tracking-[0.14em]">
-                Black / Find Good Palette
+                Black / Find Good Play Better
               </figcaption>
             </figure>
 
