@@ -48,8 +48,8 @@ export default function ParadoxPage() {
           <Image
             src="/images/paradox/find-good-palette-sweatshirt.png"
             alt="FIND GOOD PALETTEのグラフィックをプリントした黒いスウェット"
-            width={1500}
-            height={1500}
+            width={2000}
+            height={2000}
             priority
             sizes="(min-width: 1024px) 64vw, 100vw"
             className="h-auto w-full max-w-[58rem]"
@@ -75,8 +75,8 @@ export default function ParadoxPage() {
               <Image
                 src="/images/paradox/find-good-palette-sweatshirt.png"
                 alt="FIND GOOD PALETTEのグラフィックをプリントした黒いスウェット"
-                width={1500}
-                height={1500}
+                width={2000}
+                height={2000}
                 sizes="(min-width: 1024px) 50vw, 100vw"
                 className="h-auto w-full"
               />
