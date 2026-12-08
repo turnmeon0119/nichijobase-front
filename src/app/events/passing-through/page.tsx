@@ -124,9 +124,9 @@ export default function PassingThroughEventPage() {
               <p className="text-xs text-black/60">※コーヒーはドリンクチケットに含まれません。</p>
             </div>
 
-            <p className="mt-10 border-t border-black pt-5 font-mono text-sm uppercase tracking-[0.14em]">
+            <Link href="/paradox" className="mt-10 block border-t border-black pt-5 font-mono text-sm uppercase tracking-[0.14em] hover:text-[#ff2de2]">
               Presented by paradox@!!!%.com
-            </p>
+            </Link>
           </div>
 
           <figure className="relative mx-auto w-full max-w-[48rem] border border-black bg-white p-2 sm:p-4">

@@ -1,0 +1,123 @@
+import Image from "next/image";
+import Link from "next/link";
+import { createMetadata } from "@/lib/metadata";
+
+const pagePath = "/paradox";
+
+export const metadata = createMetadata({
+  title: "paradox@!!!%.com",
+  description: "日常BASEにつながる、アパレルブランド兼クリエイティブチーム paradox@!!!%.com のアーカイブ。",
+  path: pagePath,
+  image: "/images/paradox/find-good-palette-sweatshirt.png",
+});
+
+export default function ParadoxPage() {
+  return (
+    <main className="overflow-hidden bg-white text-black">
+      <section className="grid min-h-[calc(100svh-8rem)] border-b border-black lg:grid-cols-[0.72fr_1.28fr]">
+        <div className="flex flex-col justify-between bg-black px-5 py-8 text-white sm:px-10 sm:py-12 lg:px-14">
+          <div>
+            <p className="font-mono text-sm uppercase tracking-[0.22em]">Nichijo Base / Creative channel</p>
+            <h1 className="mt-8 break-all text-[clamp(3.25rem,7vw,7rem)] font-black leading-[0.82] tracking-[-0.08em]">
+              paradox@
+              <br />
+              !!!%.com
+            </h1>
+            <p className="mt-9 max-w-lg text-lg leading-8 text-white/70">
+              アパレルブランド兼クリエイティブチーム。
+              <br />
+              衣服、出版、展示を通して表現をつないでいきます。
+            </p>
+          </div>
+
+          <div className="mt-16 flex items-end justify-between gap-5 border-t border-white/35 pt-5">
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-white/55">Apparel / Zine / Projects</p>
+            <div className="relative size-24 shrink-0 overflow-hidden rounded-full bg-white sm:size-32">
+              <Image
+                src="/images/paradox/paradox-mark.png"
+                alt="paradox@!!!%.comの手描きマーク"
+                fill
+                sizes="128px"
+                className="object-cover"
+              />
+            </div>
+          </div>
+        </div>
+
+        <figure className="relative flex items-center justify-center bg-[#f5f5f5] p-3 sm:p-8 lg:p-12">
+          <Image
+            src="/images/paradox/find-good-palette-sweatshirt.png"
+            alt="FIND GOOD PALETTEのグラフィックをプリントした黒いスウェット"
+            width={1500}
+            height={1500}
+            priority
+            sizes="(min-width: 1024px) 64vw, 100vw"
+            className="h-auto w-full max-w-[58rem]"
+          />
+          <figcaption className="absolute bottom-4 left-4 border border-black bg-white px-3 py-2 font-mono text-xs uppercase tracking-[0.14em] sm:bottom-8 sm:left-8">
+            Find Good Palette / Sweatshirt
+          </figcaption>
+        </figure>
+      </section>
+
+      <section className="border-b border-black px-5 py-16 sm:px-8 sm:py-24">
+        <div className="mx-auto max-w-7xl">
+          <p className="font-mono text-sm uppercase tracking-[0.24em]">Apparel archive</p>
+          <div className="mt-5 grid border-y border-black py-6 lg:grid-cols-[0.72fr_1.28fr] lg:items-end">
+            <h2 className="text-5xl font-black leading-none tracking-[-0.06em] sm:text-7xl">FIND GOOD<br />PALETTE</h2>
+            <p className="mt-6 max-w-2xl text-base leading-8 text-black/60 lg:mt-0">
+              paradox@!!!%.com のアパレルアーカイブ。写真やアイテム情報は、ここから順次追加していきます。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="grid border-b border-black lg:grid-cols-2">
+        <div className="flex min-h-[36rem] items-center justify-center border-b border-black bg-[#f2f2f0] p-8 lg:border-b-0 lg:border-r lg:p-14">
+          <figure className="w-full max-w-sm border border-black bg-white p-3 shadow-[14px_14px_0_#111]">
+            <Image
+              src="/images/paradox/zine-cover.png"
+              alt="paradox@!!!%.com ZINEの表紙"
+              width={596}
+              height={842}
+              sizes="(min-width: 1024px) 40vw, 80vw"
+              className="h-auto w-full"
+            />
+          </figure>
+        </div>
+        <div className="flex flex-col justify-between px-5 py-12 sm:px-10 sm:py-16 lg:px-14">
+          <div>
+            <p className="font-mono text-sm uppercase tracking-[0.24em]">Publishing archive</p>
+            <h2 className="mt-6 text-6xl font-black leading-none tracking-[-0.07em] sm:text-8xl">ZINE</h2>
+            <p className="mt-8 max-w-xl text-lg leading-9 text-black/65">
+              48ページのZINE。衣服だけでは収まらない言葉やイメージも、paradox@!!!%.comの活動として記録していきます。
+            </p>
+          </div>
+          <p className="mt-16 border-t border-black pt-5 font-mono text-xs uppercase tracking-[0.16em] text-black/50">
+            Digital edition / Preparing a mobile-friendly version
+          </p>
+        </div>
+      </section>
+
+      <section className="bg-[#ff2de2] px-5 py-16 sm:px-8 sm:py-24">
+        <Link
+          href="/events/passing-through"
+          className="group mx-auto grid max-w-7xl border border-black bg-white transition hover:-translate-y-1 hover:shadow-[12px_12px_0_#00efd1] lg:grid-cols-[1fr_auto]"
+        >
+          <div className="p-7 sm:p-12">
+            <p className="font-mono text-sm uppercase tracking-[0.22em]">Produced project / Exhibition</p>
+            <h2 className="mt-6 text-4xl font-black leading-tight tracking-[-0.06em] sm:text-6xl">
+              通過するもの
+              <br />
+              変容するもの
+            </h2>
+            <p className="mt-7 text-base font-semibold group-hover:text-[#d900bc]">展示会ページを見る</p>
+          </div>
+          <div className="flex min-w-40 items-end justify-end border-t border-black bg-black p-7 text-white lg:border-l lg:border-t-0 sm:p-10">
+            <p className="font-mono text-xs uppercase tracking-[0.16em]">Presented by<br />paradox@!!!%.com</p>
+          </div>
+        </Link>
+      </section>
+    </main>
+  );
+}

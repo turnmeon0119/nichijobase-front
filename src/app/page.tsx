@@ -160,6 +160,19 @@ export default async function Home() {
             />
           </div>
         </Link>
+
+        <Link
+          href="/paradox"
+          className="group mt-5 grid border border-black bg-black text-white transition hover:bg-[#ff2de2] hover:text-black sm:grid-cols-[1fr_auto]"
+        >
+          <div className="p-6 sm:p-8">
+            <p className="font-mono text-xs uppercase tracking-[0.22em] opacity-60">Creative channel / Apparel / Zine</p>
+            <h2 className="mt-3 break-all text-3xl font-black tracking-[-0.05em] sm:text-5xl">paradox@!!!%.com</h2>
+          </div>
+          <div className="flex items-end border-t border-white/30 p-6 font-mono text-xs uppercase tracking-[0.16em] group-hover:border-black/30 sm:border-l sm:border-t-0 sm:p-8">
+            Archive and projects
+          </div>
+        </Link>
       </section>
 
       <section className="mx-auto grid max-w-7xl gap-0 px-5 py-16 sm:px-8 lg:grid-cols-[0.38fr_1fr]">
