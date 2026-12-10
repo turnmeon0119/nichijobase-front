@@ -37,7 +37,6 @@ export default async function Home() {
                 日常BASEは、Podcastの余白をしまっておく小さな秘密基地です。
                 話しきれなかったこと、気になったこと、あとで読み返したいことを集めています。
               </p>
-              <SecretStairEntrance />
             </div>
           </div>
 
@@ -89,6 +88,7 @@ export default async function Home() {
                   <div className="secret-door-glow" aria-hidden="true" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/10 via-transparent to-white/10" aria-hidden="true" />
                 </div>
+                <SecretStairEntrance />
               </div>
 
               <div className="grid grid-cols-3 border-y border-[var(--line)] text-sm">

@@ -1,16 +1,18 @@
 import type { ReactNode } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import CategoryHero from "@/app/category-hero";
 import { createMetadata } from "@/lib/metadata";
 
+const zineItem = {
+  title: "日常BASE ZINE vol.1",
+  category: "ZINE / Paper",
+  price: "Digital edition 準備中",
+  status: "48 pages",
+  description: "Podcastの断片、記事の余白、掲示板の空気をまとめた48ページのZINE。",
+};
+
 const shelfItems = [
-  {
-    title: "日常BASE ZINE vol.1",
-    category: "Paper",
-    price: "準備中",
-    status: "Coming soon",
-    description: "Podcastの断片、記事の余白、掲示板の空気をまとめる小さな冊子。",
-  },
   {
     title: "BASE Sticker Pack",
     category: "Paper",
@@ -33,7 +35,7 @@ export const metadata = createMetadata({
   path: "/shelf",
 });
 
-type ShelfItem = (typeof shelfItems)[number];
+type ShelfItem = (typeof shelfItems)[number] | typeof zineItem;
 
 type Props = {
   searchParams: Promise<{ q?: string }>;
@@ -73,6 +75,7 @@ function matchesKeyword(item: ShelfItem, keyword: string) {
 export default async function ShelfPage({ searchParams }: Props) {
   const params = await searchParams;
   const keyword = (params.q ?? "").trim().slice(0, 100);
+  const showZine = matchesKeyword(zineItem, keyword);
   const visibleItems = shelfItems.filter((item) => matchesKeyword(item, keyword));
 
   return (
@@ -109,6 +112,43 @@ export default async function ShelfPage({ searchParams }: Props) {
         </form>
       </section>
 
+      {showZine ? (
+        <section className="paper-card mt-8 grid overflow-hidden rounded-2xl p-0 lg:grid-cols-[0.8fr_1.2fr]">
+          <div className="flex items-center justify-center border-b border-[var(--line)] bg-[#f2f2f0] p-6 lg:border-b-0 lg:border-r sm:p-10">
+            <figure className="w-full max-w-xs border border-black bg-white p-2 shadow-[10px_10px_0_#111]">
+              <Image
+                src="/images/paradox/zine-cover.png"
+                alt="日常BASE ZINE vol.1の表紙"
+                width={596}
+                height={842}
+                sizes="(min-width: 1024px) 26rem, 75vw"
+                className="h-auto w-full"
+                priority
+              />
+            </figure>
+          </div>
+          <div className="flex flex-col justify-between p-7 sm:p-10">
+            <div>
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <p className="editorial-label">{highlightKeyword(zineItem.category, keyword)}</p>
+                <span className="rounded-full border border-[var(--line)] px-3 py-1 text-xs font-semibold text-[var(--muted)]">
+                  {highlightKeyword(zineItem.status, keyword)}
+                </span>
+              </div>
+              <h2 className="mt-8 text-4xl font-black leading-none tracking-[-0.05em] sm:text-6xl">
+                {highlightKeyword(zineItem.title, keyword)}
+              </h2>
+              <p className="mt-7 max-w-xl text-base leading-8 text-[var(--muted)]">
+                {highlightKeyword(zineItem.description, keyword)}
+              </p>
+            </div>
+            <div className="mt-10 border-t border-[var(--line)] pt-5 text-sm font-semibold text-[var(--muted)]">
+              {highlightKeyword(zineItem.price, keyword)}
+            </div>
+          </div>
+        </section>
+      ) : null}
+
       {visibleItems.length > 0 ? (
         <section className="mt-8 grid gap-5 md:grid-cols-3">
           {visibleItems.map((item) => (
@@ -143,11 +183,11 @@ export default async function ShelfPage({ searchParams }: Props) {
             </article>
           ))}
         </section>
-      ) : (
+      ) : !showZine ? (
         <div className="mt-8 rounded-[2rem] border border-dashed border-[var(--line)] bg-white/50 px-6 py-12 text-center text-[var(--muted)]">
           「{keyword}」に一致する棚はありません。
         </div>
-      )}
+      ) : null}
 
       <section className="paper-card mt-8 rounded-2xl p-7">
         <p className="editorial-label">Note</p>
