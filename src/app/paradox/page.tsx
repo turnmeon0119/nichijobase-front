@@ -88,7 +88,7 @@ export default function ParadoxPage() {
                 className="h-auto w-full"
               />
               <figcaption className="border-t border-black px-2 py-3 font-mono text-xs uppercase tracking-[0.14em]">
-                Black / Find Good Play Better
+                Black / FIND GOOD PLAY BETTER
               </figcaption>
             </figure>
 
@@ -154,33 +154,6 @@ export default function ParadoxPage() {
               </figcaption>
             </figure>
           </div>
-        </div>
-      </section>
-
-      <section className="grid border-b border-black lg:grid-cols-2">
-        <div className="flex min-h-[36rem] items-center justify-center border-b border-black bg-[#f2f2f0] p-8 lg:border-b-0 lg:border-r lg:p-14">
-          <figure className="w-full max-w-sm border border-black bg-white p-3 shadow-[14px_14px_0_#111]">
-            <Image
-              src="/images/paradox/zine-cover.png"
-              alt="paradox@!!!%.com ZINEの表紙"
-              width={596}
-              height={842}
-              sizes="(min-width: 1024px) 40vw, 80vw"
-              className="h-auto w-full"
-            />
-          </figure>
-        </div>
-        <div className="flex flex-col justify-between px-5 py-12 sm:px-10 sm:py-16 lg:px-14">
-          <div>
-            <p className="font-mono text-sm uppercase tracking-[0.24em]">Publishing archive</p>
-            <h2 className="mt-6 text-6xl font-black leading-none tracking-[-0.07em] sm:text-8xl">ZINE</h2>
-            <p className="mt-8 max-w-xl text-lg leading-9 text-black/65">
-              48ページのZINE。衣服だけでは収まらない言葉やイメージも、paradox@!!!%.comの活動として記録していきます。
-            </p>
-          </div>
-          <p className="mt-16 border-t border-black pt-5 font-mono text-xs uppercase tracking-[0.16em] text-black/50">
-            Digital edition / Preparing a mobile-friendly version
-          </p>
         </div>
       </section>
 
