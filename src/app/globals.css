@@ -1807,7 +1807,7 @@ button {
   position: fixed;
   right: clamp(1rem, 4vw, 2rem);
   bottom: clamp(1rem, 4vw, 2rem);
-  z-index: 60;
+  z-index: 1000;
   width: min(18rem, calc(100vw - 2rem));
   border: 1px solid var(--line);
   border-radius: 1.5rem;

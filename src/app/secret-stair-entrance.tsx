@@ -1,14 +1,17 @@
 "use client";
 
 import Link from "next/link";
+import { createPortal } from "react-dom";
 import { useEffect, useState } from "react";
 
 const SECRET_EVENT = "nichijobase:secret-door-open";
 
 export default function SecretStairEntrance() {
+  const [isMounted, setIsMounted] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
+    setIsMounted(true);
     const handleOpen = () => setIsVisible(true);
     window.addEventListener(SECRET_EVENT, handleOpen);
 
@@ -17,11 +20,11 @@ export default function SecretStairEntrance() {
     };
   }, []);
 
-  if (!isVisible) {
+  if (!isMounted || !isVisible) {
     return null;
   }
 
-  return (
+  return createPortal(
     <div className="secret-door-panel" role="status" aria-live="polite">
       <button
         type="button"
@@ -38,6 +41,7 @@ export default function SecretStairEntrance() {
           <small>入った人が、一言を残せます</small>
         </span>
       </Link>
-    </div>
+    </div>,
+    document.body,
   );
 }
