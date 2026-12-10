@@ -146,30 +146,11 @@ export type OgiriPromptDetail = OgiriPromptListItem & {
   answers: OgiriAnswer[];
 };
 
-export type MeetingNoteListItem = {
+export type BasementPost = {
   id: number;
-  title: string;
-  slug: string;
-  meeting_date: string;
-  participants: string | null;
-  stage: "planning" | "recording" | "published";
-  podcast_url: string | null;
-  published_at: string;
-};
-
-export type MeetingNoteDetail = MeetingNoteListItem & {
-  summary: string;
-  decisions: string | null;
-};
-
-export type MeetingNoteInput = {
-  title: string;
-  meeting_date: string;
-  participants?: string;
-  summary: string;
-  decisions?: string;
-  stage: MeetingNoteListItem["stage"];
-  podcast_url?: string;
+  name: string | null;
+  body: string;
+  created_at: string;
 };
 
 
@@ -249,32 +230,17 @@ export async function getArticleBySlug(slug: string): Promise<ArticleDetail> {
   return json.data;
 }
 
-export async function getMeetingNotes(): Promise<MeetingNoteListItem[]> {
-  const json = await fetchApi<ApiResponse<MeetingNoteListItem[]>>("/api/meeting-notes", {
-    next: { revalidate: CONTENT_REVALIDATE_SECONDS },
-  });
+export async function getBasementPosts(): Promise<BasementPost[]> {
+  const json = await fetchApi<ApiResponse<BasementPost[]>>("/api/basement-posts");
   return json.data;
 }
 
-export async function getMeetingNoteBySlug(slug: string): Promise<MeetingNoteDetail> {
-  const json = await fetchApi<ApiResponse<MeetingNoteDetail>>(`/api/meeting-notes/${slug}`);
-  return json.data;
-}
-
-export async function createMeetingNote(input: MeetingNoteInput): Promise<MeetingNoteDetail> {
-  const json = await fetchApi<ApiResponse<MeetingNoteDetail>>("/api/meeting-notes", {
+export async function createBasementPost(input: {
+  name?: string;
+  body: string;
+}): Promise<BasementPost> {
+  const json = await fetchApi<ApiResponse<BasementPost>>("/api/basement-posts", {
     method: "POST",
-    body: JSON.stringify(input),
-  });
-  return json.data;
-}
-
-export async function updateMeetingNote(
-  slug: string,
-  input: MeetingNoteInput,
-): Promise<MeetingNoteDetail> {
-  const json = await fetchApi<ApiResponse<MeetingNoteDetail>>(`/api/meeting-notes/${slug}`, {
-    method: "PUT",
     body: JSON.stringify(input),
   });
   return json.data;

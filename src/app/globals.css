@@ -1808,14 +1808,14 @@ button {
   right: clamp(1rem, 4vw, 2rem);
   bottom: clamp(1rem, 4vw, 2rem);
   z-index: 60;
-  width: min(21rem, calc(100vw - 2rem));
+  width: min(18rem, calc(100vw - 2rem));
   border: 1px solid var(--line);
   border-radius: 1.5rem;
   background:
     radial-gradient(circle at 90% 10%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 8rem),
     var(--surface);
   box-shadow: 0 24px 80px rgba(54, 45, 34, 0.16);
-  padding: 1.25rem;
+  padding: 0.75rem;
   animation: secret-door-rise 360ms ease both;
 }
 
@@ -1829,14 +1829,25 @@ button {
 }
 
 .secret-door-link {
-  margin-top: 0.9rem;
+  margin-top: 0;
   display: flex;
   align-items: center;
   gap: 0.9rem;
   border-radius: 1rem;
   border: 1px solid color-mix(in srgb, var(--foreground) 22%, transparent);
-  padding: 0.95rem 1rem;
+  padding: 0.75rem 0.85rem;
   font-weight: 700;
+}
+
+.secret-door-copy {
+  display: grid;
+  gap: 0.18rem;
+}
+
+.secret-door-copy small {
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 500;
 }
 
 .secret-door-link:hover {
@@ -1864,13 +1875,6 @@ button {
   border-radius: 9999px;
   background: currentColor;
   transform: translateY(-50%);
-}
-
-.secret-door-note {
-  margin-top: 0.85rem;
-  color: var(--muted);
-  font-size: 0.85rem;
-  line-height: 1.7;
 }
 
 @keyframes secret-door-rise {

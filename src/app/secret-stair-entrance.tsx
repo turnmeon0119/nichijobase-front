@@ -27,16 +27,17 @@ export default function SecretStairEntrance() {
         type="button"
         className="secret-door-close"
         onClick={() => setIsVisible(false)}
-        aria-label="地下通路の入口を閉じる"
+        aria-label="地下室の入口を閉じる"
       >
         ×
       </button>
-      <span className="editorial-label">hidden stairs</span>
-      <Link href="/secret" className="secret-door-link" aria-label="地下通路へ進む">
+      <Link href="/secret" className="secret-door-link" aria-label="地下室へ入る">
         <span className="secret-door-icon" aria-hidden="true" />
-        <span>地下通路へ降りる</span>
+        <span className="secret-door-copy">
+          <strong>地下室を見つけました</strong>
+          <small>入った人が、一言を残せます</small>
+        </span>
       </Link>
-      <p className="secret-door-note">入口が開きました。この表示は閉じるまで画面右下に残ります。</p>
     </div>
   );
 }
