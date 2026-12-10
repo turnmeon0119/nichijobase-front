@@ -119,13 +119,11 @@ export default async function Home() {
         <p className="base-ribbon-track">
           <span>Podcast journal</span>
           <span>Community board</span>
-          <span>Daily gacha</span>
           <span>News</span>
           <span>日常BASE</span>
           <span className="base-ribbon-secret">have a great day!</span>
           <span>Podcast journal</span>
           <span>Community board</span>
-          <span>Daily gacha</span>
           <span>News</span>
           <span>日常BASE</span>
         </p>
