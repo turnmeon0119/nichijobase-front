@@ -149,8 +149,10 @@ export type OgiriPromptDetail = OgiriPromptListItem & {
 export type BasementPost = {
   id: number;
   name: string | null;
+  topic: string | null;
   body: string;
   created_at: string;
+  updated_at: string;
 };
 
 
@@ -237,10 +239,22 @@ export async function getBasementPosts(): Promise<BasementPost[]> {
 
 export async function createBasementPost(input: {
   name?: string;
+  topic: string;
   body: string;
-}): Promise<BasementPost> {
-  const json = await fetchApi<ApiResponse<BasementPost>>("/api/basement-posts", {
+}): Promise<BasementPost & { edit_token: string }> {
+  const json = await fetchApi<ApiResponse<BasementPost & { edit_token: string }>>("/api/basement-posts", {
     method: "POST",
+    body: JSON.stringify(input),
+  });
+  return json.data;
+}
+
+export async function updateBasementPost(
+  id: number,
+  input: { edit_token: string; name?: string; topic: string; body: string },
+): Promise<BasementPost> {
+  const json = await fetchApi<ApiResponse<BasementPost>>(`/api/basement-posts/${id}`, {
+    method: "PATCH",
     body: JSON.stringify(input),
   });
   return json.data;
