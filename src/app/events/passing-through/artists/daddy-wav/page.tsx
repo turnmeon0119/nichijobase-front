@@ -7,7 +7,7 @@ const artistPath = `${eventPath}/artists/daddy-wav`;
 const thumbnail = "/images/events/artists/daddy-wav-34414.jpg";
 
 export const metadata = createMetadata({
-  title: "Daddy.wav｜通過するもの 変容するもの",
+  title: "Daddy.wav｜GX1002022-2026｜通過するもの 変容するもの",
   description:
     "東京、千葉、静岡、名古屋、大阪。そこで流れていた時間の追憶と現在地を、写真表現で確かめるDaddy.wavの作品ページ。",
   path: artistPath,
@@ -42,10 +42,12 @@ export default function DaddyWavArtistPage() {
           </div>
           <div className="mt-12 border-y border-black py-7">
             <p className="font-mono text-xs uppercase tracking-[0.24em] text-black/45">Artist</p>
-            <h1 className="mt-3 text-[clamp(3.5rem,11vw,8rem)] font-black leading-none tracking-[-0.075em]">
-              Daddy.wav
-            </h1>
+            <p className="mt-2 text-3xl font-black">Daddy.wav</p>
           </div>
+          <h1 className="mt-7 font-black leading-[0.9] tracking-[-0.075em]">
+            <span className="block font-mono text-xs uppercase tracking-[0.24em] text-black/45">Works</span>
+            <span className="mt-5 block break-words text-[clamp(3rem,9vw,7rem)]">GX1002022-2026</span>
+          </h1>
           <p className="mt-6 max-w-3xl text-xl font-bold leading-relaxed sm:text-3xl">
             そこで流れていた時間の追憶と、現在地を確かめる。
           </p>
