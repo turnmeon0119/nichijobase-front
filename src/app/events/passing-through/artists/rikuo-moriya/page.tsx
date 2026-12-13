@@ -12,15 +12,6 @@ export const metadata = createMetadata({
   image: "/images/events/passing-through-hero.jpg",
 });
 
-const timeline = [
-  ["1992", "神奈川県に生まれる。"],
-  ["AGE 19", "絵を描き始め、クラブイベントなどで展示する。"],
-  ["TOKYO", "数年のブランクを経て東京へ。フリースペースを借りて展示を行う。"],
-  ["VENICE BEACH", "二週間渡米し、道端で似顔絵屋を開く。"],
-  ["BONOBO", "ギャラリースペースで展示し、が⭐︎ジェームズと出会う。"],
-  ["ZANLUCKYS", "各地でライブペイントを重ね、その場の音と雰囲気のなかで絵を変容させていく。"],
-] as const;
-
 export default function RikuoMoriyaArtistPage() {
   return (
     <main className="overflow-hidden bg-[#eeff00] text-black">
@@ -33,21 +24,20 @@ export default function RikuoMoriyaArtistPage() {
         </div>
       </header>
 
-      <section className="relative border-b-2 border-black px-5 py-14 sm:px-8 sm:py-24">
+      <section className="relative overflow-hidden border-b-2 border-black px-5 py-14 sm:px-8 sm:py-24">
         <div className="pointer-events-none absolute -right-20 top-10 h-72 w-72 rotate-12 rounded-[48%_52%_36%_64%] border-[3rem] border-[#f0441f] opacity-90 sm:h-[30rem] sm:w-[30rem]" aria-hidden="true" />
-        <div className="pointer-events-none absolute -bottom-28 right-1/3 h-80 w-20 -rotate-[54deg] bg-[#0877d9]" aria-hidden="true" />
         <div className="relative mx-auto max-w-6xl">
           <div className="flex flex-wrap gap-2 font-mono text-xs font-bold uppercase tracking-[0.18em]">
             <span className="rounded-full border-2 border-black bg-[#eeff00] px-4 py-2">2F / D–E</span>
             <span className="rounded-full bg-black px-4 py-2 text-white">Painting / Live painting</span>
           </div>
           <p className="mt-16 font-mono text-xs uppercase tracking-[0.28em]">Artist</p>
-          <h1 className="mt-4 max-w-5xl break-words text-[clamp(4rem,14vw,11rem)] font-black leading-[0.78] tracking-[-0.085em]">
+          <h1 className="mt-4 max-w-5xl break-words text-[clamp(3.5rem,11vw,9rem)] font-black leading-[0.92] tracking-[-0.065em]">
             Rikuo
             <br />
             Moriya
           </h1>
-          <p className="mt-14 max-w-4xl text-3xl font-black leading-tight tracking-[-0.045em] sm:text-6xl sm:leading-[1.05]">
+          <p className="mt-20 max-w-4xl text-3xl font-black leading-tight tracking-[-0.045em] sm:mt-24 sm:text-6xl sm:leading-[1.05]">
             変容の途中の良い部分を、
             <br className="hidden sm:block" />
             完成と呼んでいる。
@@ -56,19 +46,8 @@ export default function RikuoMoriyaArtistPage() {
       </section>
 
       <section className="border-b-2 border-black bg-[#f3f1e9] px-5 py-14 sm:px-8 sm:py-24">
-        <div className="mx-auto grid max-w-6xl gap-14 lg:grid-cols-[0.65fr_1.35fr]">
-          <aside>
-            <p className="font-mono text-xs uppercase tracking-[0.26em]">Biography / Japanese</p>
-            <div className="mt-7 border-2 border-black bg-[#eeff00]">
-              {timeline.map(([year, text]) => (
-                <div key={year} className="grid grid-cols-[7rem_1fr] border-b-2 border-black last:border-b-0">
-                  <strong className="border-r-2 border-black p-4 font-mono text-sm">{year}</strong>
-                  <span className="p-4 text-sm leading-6">{text}</span>
-                </div>
-              ))}
-            </div>
-          </aside>
-
+        <div className="mx-auto max-w-4xl">
+          <p className="mb-8 font-mono text-xs uppercase tracking-[0.26em]">Biography / Japanese</p>
           <article className="text-lg leading-9 sm:text-xl sm:leading-10">
             <p>1992年、神奈川県生まれ。19歳頃から絵を描き始め、クラブイベントなどで展示する。</p>
             <p className="mt-8">
