@@ -23,9 +23,9 @@ const firstFloorArtists = [
 const secondFloorArtists = [
   { zone: "A", name: "Daddy.wav", kind: "展示", fixed: true, href: `${eventPath}/artists/daddy-wav` },
   { zone: "B", name: "Air", kind: "展示", fixed: true, href: `${eventPath}/artists/air` },
-  { zone: "C / D / E", name: "が⭐︎ジェームズ", nameEn: "Ga⭐︎james", kind: "配置調整中", fixed: false, href: null },
-  { zone: "D / E", name: "Rikuo Moriya", kind: "配置調整中", fixed: false, href: `${eventPath}/artists/rikuo-moriya` },
-  { zone: "D / E", name: "順平", nameEn: "Jumpei", kind: "配置調整中", fixed: false, href: `${eventPath}/artists/jumpei` },
+  { zone: "C", name: "が⭐︎ジェームズ", nameEn: "Ga⭐︎james", kind: "展示", fixed: true, href: null },
+  { zone: "D", name: "順平", nameEn: "Jumpei", kind: "展示", fixed: true, href: `${eventPath}/artists/jumpei` },
+  { zone: "E", name: "Rikuo Moriya", kind: "展示", fixed: true, href: `${eventPath}/artists/rikuo-moriya` },
 ] as const;
 
 const zoneColors: Record<string, string> = {

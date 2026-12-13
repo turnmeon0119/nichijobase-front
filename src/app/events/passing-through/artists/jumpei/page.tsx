@@ -28,7 +28,7 @@ export default function JumpeiArtistPage() {
         <div className="mx-auto max-w-6xl">
           <div className="flex flex-wrap gap-2 font-mono text-xs font-bold uppercase tracking-[0.18em]">
             <span className="rounded-full bg-[#f0441f] px-4 py-2 text-white">1F / 1</span>
-            <span className="rounded-full bg-[#63a83b] px-4 py-2 text-white">2F / D–E</span>
+            <span className="rounded-full bg-[#63a83b] px-4 py-2 text-white">2F / D</span>
             <span className="rounded-full border border-black px-4 py-2">Movie / Exhibition</span>
           </div>
           <p className="mt-14 font-mono text-xs uppercase tracking-[0.26em] text-black/45">Artist</p>
@@ -103,7 +103,7 @@ export default function JumpeiArtistPage() {
         <div className="mx-auto max-w-6xl">
           <div className="flex flex-wrap items-center gap-3">
             <span className="rounded-full bg-[#63a83b] px-4 py-2 font-mono text-xs font-bold uppercase tracking-[0.18em] text-white">
-              2F / D–E
+              2F / D
             </span>
             <span className="font-mono text-xs uppercase tracking-[0.22em] text-white/45">Exhibition</span>
           </div>

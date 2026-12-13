@@ -20,7 +20,7 @@ export default function RikuoMoriyaArtistPage() {
           <Link href={eventPath} className="font-bold transition hover:opacity-55">
             ← 展示会トップへ
           </Link>
-          <p className="font-mono text-xs uppercase tracking-[0.22em]">Artist profile / 2F D–E</p>
+          <p className="font-mono text-xs uppercase tracking-[0.22em]">Artist profile / 2F E</p>
         </div>
       </header>
 
@@ -28,7 +28,7 @@ export default function RikuoMoriyaArtistPage() {
         <div className="pointer-events-none absolute -right-20 top-10 h-72 w-72 rotate-12 rounded-[48%_52%_36%_64%] border-[3rem] border-[#f0441f] opacity-90 sm:h-[30rem] sm:w-[30rem]" aria-hidden="true" />
         <div className="relative mx-auto max-w-6xl">
           <div className="flex flex-wrap gap-2 font-mono text-xs font-bold uppercase tracking-[0.18em]">
-            <span className="rounded-full border-2 border-black bg-[#eeff00] px-4 py-2">2F / D–E</span>
+            <span className="rounded-full border-2 border-black bg-[#eeff00] px-4 py-2">2F / E</span>
             <span className="rounded-full bg-black px-4 py-2 text-white">Painting / Live painting</span>
           </div>
           <p className="mt-16 font-mono text-xs uppercase tracking-[0.28em]">Artist</p>
