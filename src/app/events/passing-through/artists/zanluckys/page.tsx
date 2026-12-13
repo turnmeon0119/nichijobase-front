@@ -63,7 +63,7 @@ export default function ZanluckysArtistPage() {
             ))}
           </div>
 
-          <div className="mt-16 grid gap-14 lg:grid-cols-[1.2fr_0.8fr]">
+          <div className="mt-16 max-w-4xl">
             <article className="text-lg leading-9 sm:text-xl sm:leading-10">
               <p className="font-mono text-xs uppercase tracking-[0.26em] text-[#7c3597]">Profile / Japanese</p>
               <p className="mt-7 text-2xl font-black leading-relaxed tracking-[-0.035em] sm:text-4xl">
@@ -78,24 +78,6 @@ export default function ZanluckysArtistPage() {
               <p className="mt-8 text-3xl font-black tracking-[-0.04em] sm:text-5xl">カオスなのにあたたかい。</p>
             </article>
 
-            <aside className="grid content-start grid-cols-2 border-2 border-black bg-[#ffef00]">
-              <div className="border-b-2 border-r-2 border-black p-6 sm:p-8">
-                <p className="font-mono text-xs uppercase tracking-[0.18em]">Started</p>
-                <p className="mt-4 text-4xl font-black sm:text-6xl">2024</p>
-              </div>
-              <div className="border-b-2 border-black p-6 sm:p-8">
-                <p className="font-mono text-xs uppercase tracking-[0.18em]">Members</p>
-                <p className="mt-4 text-4xl font-black sm:text-6xl">3</p>
-              </div>
-              <div className="border-r-2 border-black p-6 sm:p-8">
-                <p className="font-mono text-xs uppercase tracking-[0.18em]">2025</p>
-                <p className="mt-4 text-4xl font-black sm:text-6xl">48h</p>
-              </div>
-              <div className="p-6 sm:p-8">
-                <p className="font-mono text-xs uppercase tracking-[0.18em]">This August</p>
-                <p className="mt-4 text-4xl font-black sm:text-6xl">49h+</p>
-              </div>
-            </aside>
           </div>
         </div>
       </section>
