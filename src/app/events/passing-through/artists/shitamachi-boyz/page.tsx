@@ -77,10 +77,6 @@ export default function ShitamachiBoyzArtistPage() {
                 <p className="mt-2 font-mono text-xs uppercase tracking-[0.2em] text-white/45">Kenboy</p>
               </div>
             </div>
-            <div className="mt-10 text-xl font-bold leading-9 sm:text-2xl sm:leading-10">
-              <p>浅草太郎・kenboy。</p>
-              <p className="mt-5">練馬、板橋出身、下町最後の砦。</p>
-            </div>
           </article>
         </div>
       </section>
