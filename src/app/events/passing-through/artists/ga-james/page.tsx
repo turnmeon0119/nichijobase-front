@@ -26,7 +26,7 @@ export default function GaJamesArtistPage() {
 
       <section className="relative border-b-2 border-black px-5 py-14 sm:px-8 sm:py-24">
         <div className="pointer-events-none absolute -right-28 top-12 size-80 rotate-12 rounded-[45%] bg-[#f0441f] sm:size-[30rem]" aria-hidden="true" />
-        <div className="pointer-events-none absolute -bottom-20 right-[30%] h-72 w-16 -rotate-[58deg] bg-[#0877d9]" aria-hidden="true" />
+        <div className="pointer-events-none absolute -bottom-32 right-16 h-56 w-12 -rotate-[58deg] bg-[#0877d9]" aria-hidden="true" />
         <div className="relative mx-auto max-w-6xl">
           <div className="flex flex-wrap gap-2 font-mono text-xs font-bold uppercase tracking-[0.18em]">
             <span className="rounded-full bg-[#f0d900] px-4 py-2">2F / C</span>
@@ -37,7 +37,7 @@ export default function GaJamesArtistPage() {
             が⭐︎ジェームズ
           </h1>
           <p className="mt-7 font-mono text-sm uppercase tracking-[0.3em]">Ga⭐︎james</p>
-          <p className="mt-16 max-w-4xl text-3xl font-black leading-tight tracking-[-0.045em] sm:text-6xl sm:leading-[1.05]">
+          <p className="mt-16 max-w-3xl text-2xl font-black leading-tight tracking-[-0.04em] sm:text-4xl sm:leading-[1.08]">
             混乱こそ、
             <br />
             面白くていいじゃないか！
@@ -59,7 +59,7 @@ export default function GaJamesArtistPage() {
             <p className="mt-8">
               バイトも中野の老舗喫茶店で働き、生活が変わった。しかし、途中でスケボーにハマり、hiphopも聴き、喫茶店でも坊主頭に太めのdickiesスタイルで働く。タブレット純・スケボー・絵が頭の中でごっちゃになり、混乱していた。
             </p>
-            <div className="my-12 border-y-2 border-black py-9 text-3xl font-black leading-tight tracking-[-0.035em] sm:text-5xl">
+            <div className="my-12 border-y-2 border-black py-8 text-2xl font-black leading-tight tracking-[-0.03em] sm:text-4xl">
               混乱こそ面白くていいじゃないか！
             </div>
             <p>
