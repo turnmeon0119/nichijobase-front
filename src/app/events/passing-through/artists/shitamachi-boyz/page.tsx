@@ -7,8 +7,8 @@ const artistPath = `${eventPath}/artists/shitamachi-boyz`;
 const thumbnail = "/images/events/artists/shitamachi-boyz.jpg";
 
 export const metadata = createMetadata({
-  title: "下町boyz｜通過するもの 変容するもの",
-  description: "浅草太郎・kenboy。練馬、板橋出身、下町最後の砦。下町boyzのアーティストプロフィール。",
+  title: "下町boys｜通過するもの 変容するもの",
+  description: "浅草太郎・kenboy。練馬、板橋出身、下町最後の砦。下町boysのアーティストプロフィール。",
   path: artistPath,
   image: thumbnail,
 });
@@ -36,7 +36,7 @@ export default function ShitamachiBoyzArtistPage() {
           <p className="mt-14 font-mono text-xs uppercase tracking-[0.28em] text-[#ff9b50]">Artist</p>
           <h1 className="mt-4 break-words text-[clamp(4rem,15vw,11rem)] font-black leading-[0.78] tracking-[-0.09em]">
             下町
-            <span className="font-serif font-normal italic">boyz</span>
+            <span className="font-serif font-normal italic">boys</span>
           </h1>
           <p className="mt-12 text-[clamp(2rem,6vw,5rem)] font-black leading-[0.96] tracking-[-0.055em]">
             練馬、板橋出身。
@@ -52,7 +52,7 @@ export default function ShitamachiBoyzArtistPage() {
             <div className="overflow-hidden border border-white/35 bg-black shadow-[18px_18px_0_#0877d9]">
               <Image
                 src={thumbnail}
-                alt="東京の夜景を背景にした下町boyzの浅草太郎とkenboy"
+                alt="東京の夜景を背景にした下町boysの浅草太郎とkenboy"
                 width={750}
                 height={414}
                 sizes="(max-width: 1024px) 100vw, 58vw"
@@ -61,7 +61,7 @@ export default function ShitamachiBoyzArtistPage() {
               />
             </div>
             <figcaption className="mt-7 font-mono text-xs uppercase tracking-[0.2em] text-white/45">
-              Shitamachi Boyz / Live sound
+              Shitamachi Boys / Live sound
             </figcaption>
           </figure>
 

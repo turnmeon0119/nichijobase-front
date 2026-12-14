@@ -84,14 +84,6 @@ export default function ShimizuKaiseiArtistPage() {
               <br />
               and fragments of life.
             </p>
-            <a
-              href="https://youtube.com/@rawskin?si=3zwBZw0HWW8v9mtA"
-              target="_blank"
-              rel="noreferrer"
-              className="mt-12 inline-flex min-h-14 items-center rounded-full bg-white px-7 font-bold text-black transition hover:bg-[#00b7ff]"
-            >
-              映像作品を見る / YouTube
-            </a>
           </div>
         </div>
       </section>
@@ -151,6 +143,7 @@ export default function ShimizuKaiseiArtistPage() {
             <div>
               <h2 className="text-4xl font-black tracking-[-0.055em] sm:text-6xl">映像作品</h2>
               <p className="mt-4 font-mono text-sm uppercase tracking-[0.18em] text-white/45">Moving-image works</p>
+              <p className="mt-8 text-2xl font-bold tracking-[-0.035em] sm:text-3xl">rawskin from Tokyo since 2023.</p>
               <a
                 href="https://youtube.com/@rawskin?si=3zwBZw0HWW8v9mtA"
                 target="_blank"

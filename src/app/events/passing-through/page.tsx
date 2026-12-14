@@ -9,7 +9,7 @@ const firstFloorArtists = [
   { zone: "2", name: "ザンラッキーズ", nameEn: "zanluckys", kind: "ライブペイント", href: `${eventPath}/artists/zanluckys` },
   { zone: "3-1", name: "清水海星", nameEn: "Shimizu Kaisei", kind: "ライブサウンド", href: `${eventPath}/artists/shimizu-kaisei` },
   { zone: "3-2", name: "jachella", kind: "ライブサウンド", href: null },
-  { zone: "3-3", name: "下町boyz", nameEn: "Shitamachi Boyz", kind: "ライブサウンド", href: `${eventPath}/artists/shitamachi-boyz` },
+  { zone: "3-3", name: "下町boys", nameEn: "Shitamachi Boys", kind: "ライブサウンド", href: `${eventPath}/artists/shitamachi-boyz` },
   { zone: "4", name: "epices", kind: "アパレル", href: `${eventPath}/artists/epices` },
   {
     zone: "5",
@@ -23,7 +23,7 @@ const firstFloorArtists = [
 const secondFloorArtists = [
   { zone: "A", name: "Daddy.wav", kind: "展示", fixed: true, href: `${eventPath}/artists/daddy-wav` },
   { zone: "B", name: "Air", kind: "展示", fixed: true, href: `${eventPath}/artists/air` },
-  { zone: "C", name: "が⭐︎ジェームズ", nameEn: "Ga⭐︎james", kind: "展示", fixed: true, href: null },
+  { zone: "C", name: "が⭐︎ジェームズ", nameEn: "Ga⭐︎james", kind: "展示", fixed: true, href: `${eventPath}/artists/ga-james` },
   { zone: "D", name: "順平", nameEn: "Jumpei", kind: "展示", fixed: true, href: `${eventPath}/artists/jumpei` },
   { zone: "E", name: "Rikuo Moriya", kind: "展示", fixed: true, href: `${eventPath}/artists/rikuo-moriya` },
 ] as const;
@@ -143,6 +143,30 @@ export default function PassingThroughEventPage() {
               by が⭐︎ジェームズ
             </figcaption>
           </figure>
+        </div>
+      </section>
+
+      <section className="border-b border-black bg-[#ffe100] px-5 py-12 sm:px-8 sm:py-16">
+        <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.55fr_1.45fr]">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-[0.28em]">Live timetable</p>
+            <h2 className="mt-3 text-5xl font-black tracking-[-0.065em] sm:text-7xl">12/19</h2>
+            <p className="mt-3 font-mono text-xs uppercase tracking-[0.2em]">1F / Live sound</p>
+          </div>
+          <div className="border-y-2 border-black">
+            <Link href={`${eventPath}/artists/shimizu-kaisei`} className="grid grid-cols-[8rem_1fr] border-b-2 border-black py-5 text-xl transition hover:bg-white sm:grid-cols-[11rem_1fr] sm:text-3xl">
+              <time className="font-mono font-bold">16:00–17:00</time>
+              <strong>清水海星</strong>
+            </Link>
+            <div className="grid grid-cols-[8rem_1fr] border-b-2 border-black py-5 text-xl sm:grid-cols-[11rem_1fr] sm:text-3xl">
+              <time className="font-mono font-bold">17:00–17:30</time>
+              <strong>jachella</strong>
+            </div>
+            <Link href={`${eventPath}/artists/shitamachi-boyz`} className="grid grid-cols-[8rem_1fr] py-5 text-xl transition hover:bg-white sm:grid-cols-[11rem_1fr] sm:text-3xl">
+              <time className="font-mono font-bold">17:30–18:00</time>
+              <strong>下町boys</strong>
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -268,17 +292,15 @@ export default function PassingThroughEventPage() {
                   <h3 className="mt-1 text-2xl font-black">{artist.name}</h3>
                   {"nameEn" in artist && <p className="mt-1 font-mono text-xs text-black/45">{artist.nameEn}</p>}
                   <p className="mt-3 text-sm text-black/45">
-                    {artist.href ? "作品・プロフィールを見る →" : artist.fixed ? "展示面確定" : "C・D・E面の確定後に更新します"}
+                    作品・プロフィールを見る →
                   </p>
                 </article>
                 );
 
-                return artist.href ? (
+                return (
                   <Link key={`${artist.zone}-${artist.name}`} href={artist.href} className="group block h-full">
                     {card}
                   </Link>
-                ) : (
-                  <div key={`${artist.zone}-${artist.name}`} className="h-full">{card}</div>
                 );
               })}
               <div aria-hidden="true" className="hidden min-h-40 bg-white sm:block" />
