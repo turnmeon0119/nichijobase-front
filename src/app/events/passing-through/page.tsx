@@ -7,7 +7,7 @@ const eventPath = "/events/passing-through";
 const firstFloorArtists = [
   { zone: "1", name: "順平", nameEn: "Jumpei", kind: "ムービー", href: `${eventPath}/artists/jumpei` },
   { zone: "2", name: "ザンラッキーズ", nameEn: "zanluckys", kind: "ライブペイント", href: `${eventPath}/artists/zanluckys` },
-  { zone: "3-1", name: "清水海星", nameEn: "Shimizu Kaisei", kind: "ライブサウンド", href: null },
+  { zone: "3-1", name: "清水海星", nameEn: "Shimizu Kaisei", kind: "ライブサウンド", href: `${eventPath}/artists/shimizu-kaisei` },
   { zone: "3-2", name: "jachella", kind: "ライブサウンド", href: null },
   { zone: "3-3", name: "下町boyz", nameEn: "Shitamachi Boyz", kind: "ライブサウンド", href: `${eventPath}/artists/shitamachi-boyz` },
   { zone: "4", name: "epices", kind: "アパレル", href: `${eventPath}/artists/epices` },
