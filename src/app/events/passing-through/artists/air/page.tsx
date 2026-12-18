@@ -86,7 +86,7 @@ export default function AirArtistPage() {
               コンクリートに埋め込んだ5W1Hを掘り起こすと、異なる時代のものが同じ場面に居合わせるという、時間の「バグ」が出土する。我々が発掘したのは、《ティースブラシダイナソー》という現象そのものだ。
             </p>
             <p className="mt-8">
-              今回展示するのは、5W1Hによって額装されたチャプターである。その傍らに、恐竜が歯ブラシを持つ歯ブラシ立てを置く。恐竜と歯ブラシの組み合わせは、この現象がどんなものを生みうるかを、手に取れる形で示した一例だ。
+              今回展示するのは、5W1Hによって額装されたチャプターである。その傍らに、恐竜と歯ブラシが対面する歯ブラシ立てを置く。恐竜と歯ブラシの組み合わせは、この現象がどんなものを生みうるかを、手に取れる形で示した一例だ。
             </p>
           </article>
         </div>
@@ -128,9 +128,9 @@ export default function AirArtistPage() {
               occupy the same scene. What we have excavated is the phenomenon we call “Toothbrush Dinosaur.”
             </p>
             <p className="mt-7">
-              This exhibition presents a chapter framed through 5W1H. Beside it stands a toothbrush holder shaped
-              as a dinosaur holding a toothbrush. The pairing of dinosaur and toothbrush is one tangible example
-              of what this phenomenon can produce.
+              This exhibition presents a chapter framed through 5W1H. Beside it stands a toothbrush holder in
+              which a dinosaur and a toothbrush face one another. The pairing of dinosaur and toothbrush is one
+              tangible example of what this phenomenon can produce.
             </p>
           </article>
         </div>

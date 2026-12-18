@@ -77,6 +77,14 @@ export default function ShitamachiBoyzArtistPage() {
                 <p className="mt-2 font-mono text-xs uppercase tracking-[0.2em] text-white/45">Kenboy</p>
               </div>
             </div>
+            <a
+              href="https://music.apple.com/jp/artist/%E4%B8%8B%E7%94%BAboys/6847414141"
+              target="_blank"
+              rel="noreferrer"
+              className="mt-8 inline-flex min-h-14 items-center rounded-full border border-white/50 px-7 font-bold transition hover:border-[#ff7a18] hover:bg-[#ff7a18]"
+            >
+              iTunes / Apple Musicで聴く
+            </a>
           </article>
         </div>
       </section>
