@@ -8,6 +8,7 @@ const navItems = [
   { href: "/articles", label: "articles", jp: "読みものぉ" },
   { href: "/board", label: "board", jp: "掲示板んんん" },
   { href: "/ogiri", label: "ogiri", jp: "大喜利ィ" },
+  { href: "/game", label: "game", jp: "ゲーム" },
   { href: "/shelf", label: "shelf", jp: "棚々" },
   { href: "/contact", label: "contact", jp: "連絡" },
 ];
