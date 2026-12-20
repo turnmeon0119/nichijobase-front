@@ -24,7 +24,7 @@ const secondFloorArtists = [
   { zone: "A", name: "Daddy.wav", kind: "展示", fixed: true, href: `${eventPath}/artists/daddy-wav` },
   { zone: "B", name: "Air", kind: "展示", fixed: true, href: `${eventPath}/artists/air` },
   { zone: "C", name: "が⭐︎ジェームズ", nameEn: "Ga⭐︎james", kind: "展示", fixed: true, href: `${eventPath}/artists/ga-james` },
-  { zone: "D", name: "順平", nameEn: "Jumpei", kind: "展示", fixed: true, href: `${eventPath}/artists/jumpei` },
+  { zone: "D", name: "が⭐︎ジェームズ", nameEn: "Ga⭐︎james", kind: "展示", fixed: true, href: `${eventPath}/artists/ga-james` },
   { zone: "E", name: "Rikuo Moriya", kind: "展示", fixed: true, href: `${eventPath}/artists/rikuo-moriya` },
 ] as const;
 

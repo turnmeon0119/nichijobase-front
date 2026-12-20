@@ -20,7 +20,7 @@ export default function GaJamesArtistPage() {
           <Link href={eventPath} className="font-bold transition hover:text-[#f0441f]">
             ← 展示会トップへ
           </Link>
-          <p className="font-mono text-xs uppercase tracking-[0.22em]">Artist profile / 2F C</p>
+          <p className="font-mono text-xs uppercase tracking-[0.22em]">Artist profile / 2F C / D</p>
         </div>
       </header>
 
@@ -29,7 +29,7 @@ export default function GaJamesArtistPage() {
         <div className="pointer-events-none absolute -bottom-32 right-16 h-56 w-12 -rotate-[58deg] bg-[#0877d9]" aria-hidden="true" />
         <div className="relative mx-auto max-w-6xl">
           <div className="flex flex-wrap gap-2 font-mono text-xs font-bold uppercase tracking-[0.18em]">
-            <span className="rounded-full bg-[#f0d900] px-4 py-2">2F / C</span>
+            <span className="rounded-full bg-[#f0d900] px-4 py-2">2F / C / D</span>
             <span className="rounded-full bg-black px-4 py-2 text-white">Painting / Exhibition</span>
           </div>
           <p className="mt-16 font-mono text-xs uppercase tracking-[0.28em]">Artist</p>
